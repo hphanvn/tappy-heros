@@ -1,0 +1,180 @@
+{
+  "$comment": "Single source of truth for System E2E suites. Add a suite here, implement it under app/e2e/system/suites/, then list the id in .github/workflows/system-e2e.yml matrix.suite.",
+  "suites": [
+    {
+      "id": "pair-sync",
+      "title": "Pair + household sync",
+      "description": "HUB_CLAIM, assigned quest sync, sync must not open Standby, sync while Loading",
+      "needsPwa": false,
+      "module": "./suites/pair-sync.mjs"
+    },
+    {
+      "id": "nfc-lifecycle",
+      "title": "Quest Band NFC lifecycle",
+      "description": "Band wake \u2192 Standby, glass tap, NFC complete, completed-today hide/roll",
+      "needsPwa": false,
+      "module": "./suites/nfc-lifecycle.mjs"
+    },
+    {
+      "id": "empty-fanout",
+      "title": "Empty assignee fan-out",
+      "description": "quests:[] clears hub pending list (quest-disappear contract)",
+      "needsPwa": false,
+      "module": "./suites/empty-fanout.mjs"
+    },
+    {
+      "id": "dual-quest",
+      "title": "Dual-assignee shared quest",
+      "description": "Shared cohort NFC, asymmetric art (I2), glass re-anchor (I4), sibling ignore",
+      "needsPwa": false,
+      "module": "./suites/dual-quest.mjs"
+    },
+    {
+      "id": "pwa-smoke",
+      "title": "Companion PWA smoke",
+      "description": "Add child / Add quest UI against local Vite + Mosquitto",
+      "needsPwa": true,
+      "module": "./suites/pwa-smoke.mjs"
+    },
+    {
+      "id": "pwa-onboard-pair",
+      "title": "PWA onboard + pair + add child",
+      "description": "Empty home \u2192 Connect \u2192 manual pair \u2192 Add child \u2192 Online \u2192 reload (real UI)",
+      "needsPwa": true,
+      "module": "./suites/pwa-onboard-pair.mjs"
+    },
+    {
+      "id": "pair-unpair-mqtt",
+      "title": "Pair / unpair MQTT contracts",
+      "description": "HUB_CLAIM, HUB_RELEASE challenge/wrong/cancel/confirm, reclaim, glass Forget phone",
+      "needsPwa": false,
+      "module": "./suites/pair-unpair-mqtt.mjs"
+    },
+    {
+      "id": "ota-mqtt",
+      "title": "Hub OTA over MQTT /cmd",
+      "description": "HFMP ota_start on /cmd → downloading ACK → SimOta applies firmware_version",
+      "needsPwa": false,
+      "module": "./suites/ota-mqtt.mjs"
+    },
+    {
+      "id": "pwa-pair-unpair-storage",
+      "title": "PWA pair / unpair / phone storage",
+      "description": "Pair + IDB persist, Clear phone data wipe, reclaim, Unpair glass-code wipe, re-pair",
+      "needsPwa": true,
+      "module": "./suites/pwa-pair-unpair-storage.mjs"
+    },
+    {
+      "id": "pwa-cancel-unhappy",
+      "title": "PWA cancel / abort unhappy paths",
+      "description": "Add child close, Cancel&remove abort, unlink/remove abort, assign cancel, quest cancel, parental/clear/unpair dismiss, pair later",
+      "needsPwa": true,
+      "module": "./suites/pwa-cancel-unhappy.mjs"
+    },
+    {
+      "id": "quest-crud-sync",
+      "title": "Quest CRUD + assignment sync",
+      "description": "Create/edit/delete/assign/unassign desired-state contracts (Q-CREATE/EDIT/DEL/ASN)",
+      "needsPwa": false,
+      "module": "./suites/quest-crud-sync.mjs"
+    },
+    {
+      "id": "quest-hub-edges",
+      "title": "Quest hub edge cases",
+      "description": "12-quest cap, long name, zero points, due-without-band, is_completed, short-estimate timeout → board",
+      "needsPwa": false,
+      "module": "./suites/quest-hub-edges.mjs"
+    },
+    {
+      "id": "quest-complete-review",
+      "title": "Quest complete \u2192 Review",
+      "description": "QUEST_OUTCOME ingest, ACK, duplicate, timeout, Approve/Undo/Approve-all, midnight toggle",
+      "needsPwa": true,
+      "module": "./suites/quest-complete-review.mjs"
+    },
+    {
+      "id": "gameplay-boss-reconcile",
+      "title": "Weekend boss + reconcile",
+      "description": "weekend_boss active/defeated sync, AUDIT_RECONCILIATION authoritative balance",
+      "needsPwa": false,
+      "module": "./suites/gameplay-boss-reconcile.mjs"
+    },
+    {
+      "id": "gameplay-pwa-loop",
+      "title": "Gameplay PWA points loop",
+      "description": "QUEST_OUTCOME \u2192 Home points credit + ledger cycle settlement (Nest Egg/Box retired)",
+      "needsPwa": true,
+      "module": "./suites/gameplay-pwa-loop.mjs"
+    },
+    {
+      "id": "evo-manifest-sync",
+      "title": "Evolution manifest sync",
+      "description": "HOUSEHOLD_STATE_SYNC with evolution ready/generating/failed/unknown schema; sync\u2260Standby",
+      "needsPwa": false,
+      "module": "./suites/evo-manifest-sync.mjs"
+    },
+    {
+      "id": "evo-dual-child",
+      "title": "Evolution dual-child plates",
+      "description": "Same quest_id, distinct per-child evolution asset URLs + ACK",
+      "needsPwa": false,
+      "module": "./suites/evo-dual-child.mjs"
+    },
+    {
+      "id": "evo-mqtt-budget",
+      "title": "Evolution MQTT budget",
+      "description": "8\u00d712 nested size exceeds soft budget; lean evolution sync ACK under 14KiB",
+      "needsPwa": false,
+      "module": "./suites/evo-mqtt-budget.mjs"
+    },
+    {
+      "id": "evo-prefetch-sim",
+      "title": "Evolution prefetch metadata (sim)",
+      "description": "Ready \u2192 META_CACHED + QUEST_L1_READY (synthetic); generating/failed degrade",
+      "needsPwa": false,
+      "module": "./suites/evo-prefetch-sim.mjs"
+    },
+    {
+      "id": "hub-collection",
+      "title": "Hub Collection screen",
+      "description": "Household name tap \u2192 archived L1 grid; Back + due-quest interrupt",
+      "needsPwa": false,
+      "module": "./suites/hub-collection.mjs"
+    },
+    {
+      "id": "evo-nfc-swap",
+      "title": "Evolution NFC Geared swap",
+      "description": "Prefetch L1 \u2192 NFC complete \u2192 EVOLUTION_PLAYING + congrats WAV; spam latch",
+      "needsPwa": false,
+      "module": "./suites/evo-nfc-swap.mjs"
+    },
+    {
+      "id": "evo-pwa-approve",
+      "title": "Evolution PWA Approve \u2192 hub sync",
+      "description": "Seed awaiting_approval \u2192 Approve \u2192 HOUSEHOLD_STATE_SYNC ready evolution on hub",
+      "needsPwa": true,
+      "module": "./suites/evo-pwa-approve.mjs"
+    },
+    {
+      "id": "dual-parent-hub",
+      "title": "Dual-parent Hub MQTT + parent badge",
+      "description": "2-seat HUB_CLAIM, household_full, lock_epoch fencing, PARENT_PRESENCE badge, Seat 1 remove, Primary transfer",
+      "needsPwa": false,
+      "module": "./suites/dual-parent-hub.mjs"
+    },
+    {
+      "id": "pwa-dual-parent-sync",
+      "title": "Dual-parent live PWA sync & edit lock",
+      "description": "Mom+Dad pair via DO, 3rd rejected, single-writer edit lock + Take Over, live STATE_PATCH, QUEST_OUTCOME converge, Seat 1 revoke",
+      "needsPwa": true,
+      "module": "./suites/pwa-dual-parent-sync.mjs"
+    },
+    {
+      "id": "pair-v2-resilience",
+      "title": "Pairing v2 zero-leak, offline revocation & Recovery Code",
+      "description": "v2 # fragment QR claim + attestation, hub reset self-heal wipe preserving locale/themeMode, signed /revocation tombstone, zero-leak reclaim vs KDJ Recovery Code",
+      "needsPwa": true,
+      "module": "./suites/pair-v2-resilience.mjs"
+    }
+  ]
+}

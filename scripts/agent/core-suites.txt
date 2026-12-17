@@ -1,0 +1,10 @@
+# Core glass/MQTT suites for agents + PR system-e2e baseline.
+# SSOT for scripts/agent/probe-core.sh.
+# PR CI (.github/workflows/system-e2e.yml) runs these plus pwa-smoke ota-mqtt.
+# Do not remove a line without G6-aligned replacement (see .agents/harness/guardrails.md).
+pair-sync
+nfc-lifecycle
+empty-fanout
+dual-quest
+pair-unpair-mqtt
+quest-crud-sync

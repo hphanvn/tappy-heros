@@ -1,0 +1,41 @@
+# =============================================================================
+# Tappy Heroes — Git Attributes (Strict Line-Ending & Binary Normalization)
+# Prevents line-ending churn (LF vs CRLF) and index file race conditions on Windows
+# =============================================================================
+
+# Default to normalizing all text files to LF
+* text=auto eol=lf
+
+# Source code & headers
+*.c       text eol=lf diff=cpp
+*.cpp     text eol=lf diff=cpp
+*.h       text eol=lf diff=cpp
+*.hpp     text eol=lf diff=cpp
+*.py      text eol=lf diff=python
+*.sh      text eol=lf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+# Configurations & Documentation
+*.json    text eol=lf
+*.md      text eol=lf
+*.ini     text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.txt     text eol=lf
+.clang-format text eol=lf
+.gitignore    text eol=lf
+.gitattributes text eol=lf
+
+# Binary files (prevent any line conversion or corruption)
+*.bin     binary
+*.elf     binary
+*.hex     binary
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.ico     binary
+*.tar.gz  binary
+*.zip     binary

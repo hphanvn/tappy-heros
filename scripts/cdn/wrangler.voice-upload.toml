@@ -1,0 +1,18 @@
+# Cloudflare Worker for voice-note uploads (R2).
+# Deploy: wrangler deploy -c scripts/cdn/wrangler.voice-upload.toml
+#
+# Prerequisites:
+#   - R2 bucket (reuse tappyheroes-ota or create tappyheroes-voice)
+#   - Custom domain / CDN route so objects are readable at CDN_PUBLIC_BASE
+
+name = "tappyheroes-voice-upload"
+main = "voice-upload-worker.js"
+compatibility_date = "2024-09-01"
+
+[[r2_buckets]]
+binding = "VOICE_BUCKET"
+bucket_name = "tappyheroes-ota"
+
+[vars]
+CDN_PUBLIC_BASE = "https://cdn.kiddoji.com"
+# Set UPLOAD_TOKEN as a secret: wrangler secret put UPLOAD_TOKEN -c scripts/cdn/wrangler.voice-upload.toml

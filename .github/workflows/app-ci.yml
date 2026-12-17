@@ -1,0 +1,94 @@
+# =============================================================================
+# Companion PWA CI — typecheck, vitest, production build
+# Self-hosted Linux only (org billing blocks GitHub-hosted runners).
+# =============================================================================
+name: Companion App CI
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'app/**'
+      - '.github/workflows/app-ci.yml'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'app/**'
+      - '.github/workflows/app-ci.yml'
+  workflow_dispatch:
+
+# Per-workflow group only. Do NOT share a group across App/Firmware/E2E —
+# GitHub cancels older *pending* runs in the same group when a sibling queues,
+# so three workflows starting together leave only one alive.
+# The single self-hosted runner already serializes job execution.
+concurrency:
+  group: app-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  test:
+    name: Typecheck & Automated Test Suite
+    runs-on: [self-hosted, Linux]
+    # Bound wall time. "This check has no steps" + ~10m usually means the
+    # self-hosted runner lost GitHub communication during Set up job (not
+    # missing YAML steps) — restart the runner service on that machine.
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          clean: true
+
+      # No actions/cache / setup-node cache: on self-hosted, ~/.npm already persists;
+      # cloud cache post-steps only add upload time.
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Run Vitest unit & integration test suites
+        run: npm test
+
+      - name: Evolution provider config Standard-tier guard
+        run: |
+          node -e "
+          const cfg = require('./src/config/evolution.providers.default.json');
+          const bad = /contributor/i;
+          for (const [alias, row] of Object.entries(cfg.aliases)) {
+            if (bad.test(alias) || bad.test(String(row.model || ''))) {
+              console.error('Contributor tier forbidden:', alias, row.model);
+              process.exit(1);
+            }
+          }
+          if (cfg.aliases['evo-class-fast'].model !== 'muse-spark-1.3') {
+            console.error('expected muse-spark-1.3 default');
+            process.exit(1);
+          }
+          if (cfg.aliases['evo-face-25d'].model !== 'muse-image-1.0') {
+            console.error('expected muse-image-1.0 default');
+            process.exit(1);
+          }
+          console.log('evolution provider config OK');
+          "
+
+      - name: Verify production PWA bundle build
+        run: npx vite build
+
+      - name: Evolution secrets not in production bundle
+        run: |
+          if grep -R -n -E 'META_MODEL_API_KEY\s*=|sk-[a-zA-Z0-9]{20,}' dist/ 2>/dev/null; then
+            echo 'Forbidden secret material in Vite dist' >&2
+            exit 1
+          fi
+          echo 'bundle secrets guard OK'

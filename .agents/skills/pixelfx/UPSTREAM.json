@@ -1,0 +1,21 @@
+{
+  "repo": "https://github.com/patch-gg/pixelfx",
+  "commit": "044e12a45dc9cc312cec50ee606dfc98afe5adc2",
+  "short": "044e12a",
+  "version": "0.3.1",
+  "fetched_at_utc": "2026-11-11T01:13:47Z",
+  "paths_vendored": [
+    "skills/pixelfx/SKILL.md \u2192 UPSTREAM_SKILL.md",
+    "docs/AUTHORING.md",
+    "docs/CATALOG.md",
+    "src/ \u2192 runtime/src/",
+    "tools/ \u2192 runtime/tools/",
+    "package.json \u2192 runtime/package.json",
+    "LICENSE \u2192 runtime/LICENSE"
+  ],
+  "not_vendored": [
+    "docs/readme/",
+    "gallery/",
+    ".git/"
+  ]
+}

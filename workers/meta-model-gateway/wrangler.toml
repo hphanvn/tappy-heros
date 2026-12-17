@@ -1,0 +1,9 @@
+name = "tappyheroes-meta-model-gateway"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+# Set secrets via: wrangler secret put META_MODEL_API_KEY
+#                  wrangler secret put META_GATEWAY_TOKEN
+#
+# [vars]
+# META_UPSTREAM_BASE = "https://api.meta.ai/v1"   # replace with Meta OpenAI-compatible base

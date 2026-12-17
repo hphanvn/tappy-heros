@@ -1,0 +1,10 @@
+{
+  "id": 275,
+  "slug": "girl_latine_preteen",
+  "name": "Nest Buddy Girl",
+  "defaultTitle": "LITTLE HERO",
+  "themeColorHex": "0xE11D48",
+  "badgeGlowHex": "0xFBBF24",
+  "standbyImage": "hero-girl_latine_preteen-stage1.png",
+  "stages": ["hero-girl_latine_preteen-stage1.png"]
+}

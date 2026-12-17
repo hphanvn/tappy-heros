@@ -1,0 +1,80 @@
+# =============================================================================
+# Tappy Heroes — .gitignore
+
+# ---- PlatformIO -------------------------------------------------------------
+.pio/
+.pioenvs/
+.piolibdeps/
+# ---- VS Code / IDE ----------------------------------------------------------
+.vscode/
+*.code-workspace
+# ---- Cloudflare Wrangler ------------------------------------------------------
+.wrangler/
+# ---- C / C++ build artifacts ------------------------------------------------
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+*.lst
+*.su
+build/
+sim/build/
+sim/build-win/
+sim/mqtt.env
+sim/data/
+# ---- Docker -----------------------------------------------------------------
+# Ignore ephemeral Docker build context artifacts (not Dockerfile itself)
+*.log
+docker-compose.override.yml
+# ---- OS junk ----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+# ---- Python (PlatformIO virtualenvs, caches) --------------------------------
+__pycache__/
+*.pyc
+.venv/
+# ---- Agent skill local renders / caches -------------------------------------
+.agents/skills/pixelfx/runtime/records/
+.agents/skills/**/scripts/__pycache__/
+.agents/skills/**/scripts/**/__pycache__/
+# ---- Audio raw files --------------------------------------------------------
+*.wav
+# Stock quest-complete cheers (authored 16 kHz mono; regenerated via script)
+!media/sounds/cheers/*.wav
+!app/src/adapters/ai/tts/stockCheers/*.wav
+# ---- Security keys (NEVER commit private keys) ------------------------------
+keys/*.pem
+keys/*.bin
+keys/*.key
+!keys/public_key_digest.bin
+# ---- Node.js / Companion App ------------------------------------------------
+node_modules/
+dist/
+.eslintcache
+*.tsbuildinfo
+app/.env.local
+app/.env.production
+# Wrangler local secrets (workers/*/ .dev.vars.example is OK to commit)
+**/.dev.vars
+secrets/
+!secrets/
+!secrets/*.example
+# Editor local history
+.history/
+# Local / CI system-e2e outputs
+artifacts/
+.tmp/
+.vite/
+.projectmonitor/
+scratch/
+
+# Incompetech source MP3 downloads (rebuild via scripts/build-incompetech-sfx.py)
+media/sounds/incompetech/raw/
+media/sounds/incompetech/sfx/*.hub.wav

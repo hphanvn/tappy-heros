@@ -1,0 +1,197 @@
+# =============================================================================
+# OTA Deploy — build stamped firmware + publish CDN manifest to R2
+# Path-filtered on master. Shares the self-hosted lane with Firmware CI so two
+# PlatformIO builds never thrash the same machine concurrently.
+# =============================================================================
+name: OTA Deploy
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'hub/**'
+      - 'platformio.ini'
+      - 'scripts/ota/**'
+      - 'scripts/pio_firmware_version.py'
+      - 'scripts/pio_mqtt_build_flags.py'
+      - 'scripts/pio_factory_wipe_id.py'
+      - 'scripts/security/**'
+      - '.github/workflows/ota-deploy.yml'
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 'Release notes'
+        required: false
+        default: 'CI OTA deploy'
+
+# Own group so Firmware CI pending is not cancelled when OTA queues.
+# cancel-in-progress false: never abort an in-flight CDN publish.
+concurrency:
+  group: ota-deploy-master
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build + publish CDN manifest
+    runs-on: [self-hosted, Linux]
+    permissions:
+      contents: read
+    timeout-minutes: 60
+
+    steps:
+      - name: Allocate 2GB Swap Space
+        run: |
+          if sudo -n true 2>/dev/null; then
+            if [ -f /swapfile_ci ]; then
+              sudo swapoff /swapfile_ci 2>/dev/null || true
+              sudo rm -f /swapfile_ci 2>/dev/null || true
+            fi
+            sudo fallocate -l 2G /swapfile_ci 2>/dev/null || sudo dd if=/dev/zero of=/swapfile_ci bs=1M count=2048 status=none
+            sudo chmod 600 /swapfile_ci
+            sudo mkswap /swapfile_ci
+            sudo swapon /swapfile_ci
+            sudo sysctl vm.swappiness=60 2>/dev/null || true
+          else
+            echo "::notice::No passwordless sudo — using host swap"
+          fi
+          free -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Set up Node.js 22 (Wrangler)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Ensure Python 3 & Pip
+        run: |
+          if ! command -v python3 >/dev/null 2>&1; then
+            if sudo -n true 2>/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y python3 python3-pip python3-venv
+            else
+              echo "::error::python3 missing and no sudo"
+              exit 1
+            fi
+          fi
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install PlatformIO
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v pio >/dev/null 2>&1; then
+            python3 -m pip install --user platformio \
+              || python3 -m pip install --user --break-system-packages platformio \
+              || python3 -m pip install --break-system-packages platformio
+          fi
+          hash -r 2>/dev/null || true
+          if ! command -v pio >/dev/null 2>&1; then
+            if python3 -m platformio --version >/dev/null 2>&1; then
+              printf '%s\n' '#!/usr/bin/env bash' 'exec python3 -m platformio "$@"' > "$HOME/.local/bin/pio"
+              chmod +x "$HOME/.local/bin/pio"
+            else
+              echo "::error::PlatformIO install failed"
+              exit 1
+            fi
+          fi
+          pio --version
+
+      - name: Choose firmware version
+        id: ver
+        run: |
+          DATE_PART="$(TZ=America/Los_Angeles date +%Y%m%d)"
+          TIME_PART="$(TZ=America/Los_Angeles date +%H%M)"
+          BUILD_NUM="${GITHUB_RUN_NUMBER}"
+          VERSION="${DATE_PART}.${TIME_PART}.${BUILD_NUM}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "TH_FIRMWARE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Using TH_FIRMWARE_VERSION=$VERSION"
+
+      - name: Build ESP32-S3 firmware
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          pio run -e wt32-sc01-plus -j 1
+        env:
+          TH_FIRMWARE_VERSION: ${{ steps.ver.outputs.version }}
+
+      - name: Install Wrangler
+        run: |
+          if command -v wrangler >/dev/null 2>&1; then
+            echo "Wrangler already installed: $(wrangler --version)"
+            exit 0
+          fi
+          npm i -g wrangler@4
+          wrangler --version
+
+      - name: Publish to R2 + verify CDN
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NOTES: ${{ github.event.inputs.notes || 'CI OTA deploy' }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN:-}" || -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secrets"
+            exit 1
+          fi
+          R2_BUCKET="tappyheroes-ota"
+          CDN_BASE="https://cdn.kiddoji.com"
+          SIGNED=".pio/build/wt32-sc01-plus/firmware.signed.bin"
+          FALLBACK=".pio/build/wt32-sc01-plus/firmware.bin"
+          if [[ -f "$SIGNED" ]]; then BIN="$SIGNED"; else BIN="$FALLBACK"; fi
+          test -f "$BIN"
+          BINARY_NAME="firmware-v${VERSION}.signed.bin"
+          FILE_SIZE=$(stat -c%s "$BIN")
+          SHA256=$(sha256sum "$BIN" | cut -d' ' -f1)
+          wrangler r2 object put "${R2_BUCKET}/ota/${BINARY_NAME}" \
+            --file "$BIN" \
+            --content-type "application/octet-stream" \
+            --remote
+          cat > /tmp/ota_manifest.json <<EOF
+          {
+            "version": "${VERSION}",
+            "firmware_version": "${VERSION}",
+            "url": "${CDN_BASE}/ota/${BINARY_NAME}",
+            "download_url": "${CDN_BASE}/ota/${BINARY_NAME}",
+            "sha256": "${SHA256}",
+            "size": ${FILE_SIZE},
+            "file_size": ${FILE_SIZE},
+            "releaseNotes": "${NOTES}",
+            "release_notes": "${NOTES}",
+            "mandatory": false,
+            "min_hardware_version": "1.0",
+            "published_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          wrangler r2 object put "${R2_BUCKET}/ota/manifest.json" \
+            --file /tmp/ota_manifest.json \
+            --content-type "application/json" \
+            --remote
+          CODE=$(curl -sS -o /tmp/ota_got.json -w "%{http_code}" "${CDN_BASE}/ota/manifest.json")
+          test "$CODE" = "200"
+          grep -q "${BINARY_NAME}" /tmp/ota_got.json
+          BIN_CODE=$(curl -sS -o /dev/null -w "%{http_code}" -r 0-0 "${CDN_BASE}/ota/${BINARY_NAME}")
+          test "$BIN_CODE" = "200" -o "$BIN_CODE" = "206"
+          echo "Published ${CDN_BASE}/ota/manifest.json (v${VERSION})"
+
+      - name: Summary
+        run: |
+          echo "### OTA published" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version: \`${{ steps.ver.outputs.version }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Manifest: https://cdn.kiddoji.com/ota/manifest.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove 2GB Swap Space
+        if: always()
+        run: |
+          if sudo -n true 2>/dev/null && [ -f /swapfile_ci ]; then
+            sudo swapoff /swapfile_ci 2>/dev/null || true
+            sudo rm -f /swapfile_ci 2>/dev/null || true
+          fi

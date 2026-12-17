@@ -1,0 +1,10 @@
+{
+  "id": 270,
+  "slug": "boy_latine_early",
+  "name": "Nest Buddy Boy",
+  "defaultTitle": "LITTLE HERO",
+  "themeColorHex": "0x38BDF8",
+  "badgeGlowHex": "0x34D399",
+  "standbyImage": "hero-boy_latine_early-stage1.png",
+  "stages": ["hero-boy_latine_early-stage1.png"]
+}

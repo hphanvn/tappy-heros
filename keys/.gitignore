@@ -1,0 +1,6 @@
+# Security sensitive cryptographic keys - NEVER COMMIT TO VCS
+*.pem
+*.bin
+*.key
+*.der
+!public_key_digest.bin

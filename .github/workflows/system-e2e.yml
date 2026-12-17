@@ -1,0 +1,178 @@
+# =============================================================================
+# System E2E — hub simulator ↔ MQTT ↔ companion PWA
+# One build + one stack; suites run sequentially in-process (no per-suite
+# checkout / npm ci / apt — that was N× waste on a single self-hosted runner).
+# Empty-step / forever-queued jobs → restart the self-hosted runner service.
+# =============================================================================
+name: System E2E
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'hub/**'
+      - 'sim/**'
+      - 'app/**'
+      - 'scripts/system-e2e/**'
+      - 'scripts/agent/**'
+      - 'app/e2e/**'
+      - '.github/workflows/system-e2e.yml'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'hub/**'
+      - 'sim/**'
+      - 'app/**'
+      - 'scripts/system-e2e/**'
+      - 'scripts/agent/**'
+      - 'app/e2e/**'
+      - '.github/workflows/system-e2e.yml'
+  workflow_dispatch:
+
+# Per-workflow concurrency (see app-ci.yml — shared groups cancel sibling pendings).
+concurrency:
+  group: system-e2e-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  system-e2e:
+    name: hub-sim + suites
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 90
+
+    env:
+      SYSTEM_E2E_ART: ${{ github.workspace }}/artifacts/system-e2e
+      SYSTEM_E2E_DISPLAY: ':99'
+      HUB_MQTT_BROKER_URL: tcp://127.0.0.1:1883
+      HUB_MQTT_USERNAME: sim
+      HUB_MQTT_PASSWORD: sim
+      HUB_SIM_HUB_ID: HF-HUB-SIMULATOR01
+      HUB_SIM_HOUSEHOLD_ID: hh-1
+      DISPLAY: ':99'
+
+    steps:
+      # Checkout first — Choose suite list reads scripts/agent/core-suites.txt.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Invariant & anti-test-erosion check (G7)
+        run: |
+          node scripts/agent/check-invariants.mjs
+
+      - name: Choose suite list
+        id: plan
+        run: |
+          set -euo pipefail
+          # PR: G6 core + pwa-smoke + ota-mqtt. Master/dispatch: full catalog.
+          # Always start Vite once — non-PWA suites ignore it; avoids per-suite stack restarts.
+          # pwa-smoke before quest-crud: UI smoke needs a quiet MQTT queue (band link + Add quest).
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            SUITES='pair-sync nfc-lifecycle empty-fanout dual-quest pwa-smoke pwa-cancel-unhappy pair-unpair-mqtt ota-mqtt quest-crud-sync dual-parent-hub'
+            while IFS= read -r core || [[ -n "$core" ]]; do
+              core="${core%%#*}"
+              core="$(echo "$core" | tr -d '[:space:]')"
+              [[ -z "$core" ]] && continue
+              echo " $SUITES " | grep -q " $core " || {
+                echo "::error::PR suite list missing G6 core suite '$core' (scripts/agent/core-suites.txt)"
+                exit 1
+              }
+            done < scripts/agent/core-suites.txt
+          else
+            SUITES='pair-sync nfc-lifecycle empty-fanout dual-quest pwa-smoke pwa-cancel-unhappy pwa-onboard-pair pair-unpair-mqtt ota-mqtt pwa-pair-unpair-storage quest-crud-sync quest-hub-edges quest-complete-review gameplay-boss-reconcile gameplay-pwa-loop evo-manifest-sync evo-dual-child evo-mqtt-budget evo-prefetch-sim hub-collection evo-nfc-swap evo-pwa-approve dual-parent-hub pwa-dual-parent-sync'
+          fi
+          echo "suites=$SUITES" >> "$GITHUB_OUTPUT"
+          echo "event=${{ github.event_name }} suites=$SUITES"
+
+      - name: Install build + runtime dependencies
+        run: |
+          set -euo pipefail
+          if ! sudo -n true 2>/dev/null; then
+            echo "::error::Passwordless sudo required for system-e2e apt packages"
+            exit 1
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config \
+            libsdl2-dev libpaho-mqtt-dev libssl-dev \
+            xvfb xdotool mosquitto mosquitto-clients \
+            python3-xlib python3-pil curl \
+            libsdl2-2.0-0 || \
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config \
+            libsdl2-dev libpaho-mqtt-dev libssl-dev \
+            xvfb xdotool mosquitto mosquitto-clients \
+            python3-pil curl libsdl2-2.0-0
+          # Prefer libpaho-mqtt1.3 when available (Debian naming varies).
+          sudo apt-get install -y --no-install-recommends libpaho-mqtt1.3 2>/dev/null || true
+          sudo apt-get install -y --no-install-recommends libstdc++-14-dev 2>/dev/null || true
+          # apt enables mosquitto.service on :1883 — stop so start-stack owns the ports.
+          sudo systemctl stop mosquitto 2>/dev/null || true
+          sudo systemctl disable mosquitto 2>/dev/null || true
+
+      - name: Configure & build hub simulator
+        run: |
+          set -euo pipefail
+          cmake -S sim -B sim/build -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+          cmake --build sim/build -j"$(nproc)"
+          test -x sim/build/tappyheroes_hub_sim
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: app
+        run: |
+          npx playwright install chromium
+          npx playwright install-deps chromium 2>/dev/null || \
+            npx playwright install --with-deps chromium
+
+      - name: Start stack (hub + MQTT + PWA)
+        env:
+          SYSTEM_E2E_WITH_PWA: '1'
+        run: |
+          chmod +x scripts/system-e2e/start-stack.sh scripts/system-e2e/stop-stack.sh
+          scripts/system-e2e/start-stack.sh
+
+      - name: Run suites
+        working-directory: app
+        env:
+          SUITES: ${{ steps.plan.outputs.suites }}
+          SYSTEM_E2E_WITH_PWA: '1'
+        run: |
+          set -euo pipefail
+          failed=0
+          for suite in $SUITES; do
+            echo "======== suite: $suite ========"
+            export SYSTEM_E2E_SUITE="$suite"
+            if ! node ./e2e/system/run-suite.mjs "$suite"; then
+              echo "::error::suite failed: $suite"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Stop stack
+        if: always()
+        run: scripts/system-e2e/stop-stack.sh || true
+
+      - name: Upload e2e artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: system-e2e-${{ github.event_name }}-${{ github.run_id }}
+          path: artifacts/system-e2e/**
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-22T07:11:15.804Z",
+  "defaultBaseUrl": "/pets/catalog/v1",
+  "entries": {
+    "cyber_pup": {
+      "speciesId": "cyber_pup",
+      "model3dUrl": "/pets/catalog/v1/cyber_pup/model.glb",
+      "model3dBytes": 66216,
+      "model3dSha256": "b7e69f50c2dfff59244d19eaae4c60b32dd98dccad548e1c1dc1e91485224f18",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "starlight_owl": {
+      "speciesId": "starlight_owl",
+      "model3dUrl": "/pets/catalog/v1/starlight_owl/model.glb",
+      "model3dBytes": 58360,
+      "model3dSha256": "1e21d7f22daec5b40d61cd23856ea167a450c2a04edd722de077f0d312c28931",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "honey_bear": {
+      "speciesId": "honey_bear",
+      "model3dUrl": "/pets/catalog/v1/honey_bear/model.glb",
+      "model3dBytes": 62852,
+      "model3dSha256": "e258ace3da1e2ae076c71a5a51daf38311b3fda64c77bb5af29b303531cadd97",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "cloud_kitty": {
+      "speciesId": "cloud_kitty",
+      "model3dUrl": "/pets/catalog/v1/cloud_kitty/model.glb",
+      "model3dBytes": 59728,
+      "model3dSha256": "e0060cb435e74f254f88eb0149363cdba00b95c29a2e7f90b5cf9e7cec3d360b",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "pocket_dragon": {
+      "speciesId": "pocket_dragon",
+      "model3dUrl": "/pets/catalog/v1/pocket_dragon/model.glb",
+      "model3dBytes": 62928,
+      "model3dSha256": "2ba85b418744f1f7a66089e4260534cae8a15d6adc9fa55c646e0053ea902219",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "cotton_bunny": {
+      "speciesId": "cotton_bunny",
+      "model3dUrl": "/pets/catalog/v1/cotton_bunny/model.glb",
+      "model3dBytes": 62732,
+      "model3dSha256": "ee5d6e7ced850ef48523fa93290093280047fae983b12decea2d830eba9fb732",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "bamboo_panda": {
+      "speciesId": "bamboo_panda",
+      "model3dUrl": "/pets/catalog/v1/bamboo_panda/model.glb",
+      "model3dBytes": 68308,
+      "model3dSha256": "5ec3b42d62f8b0651f4010cdfb1598929127f516cd4285afdb256b79a77ff4b0",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "moon_unicorn": {
+      "speciesId": "moon_unicorn",
+      "model3dUrl": "/pets/catalog/v1/moon_unicorn/model.glb",
+      "model3dBytes": 64460,
+      "model3dSha256": "46205c4fc40bedb398b75fb7a6edb0dec37d3526fab8676ed8dc82c1c8ca6a08",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "phoenix_chick": {
+      "speciesId": "phoenix_chick",
+      "model3dUrl": "/pets/catalog/v1/phoenix_chick/model.glb",
+      "model3dBytes": 58380,
+      "model3dSha256": "c34b6a6d3b589c166fb24e2a71e3da8eb26ea5e6e948577b18f8c2f17b0d3a02",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "mystic_fox": {
+      "speciesId": "mystic_fox",
+      "model3dUrl": "/pets/catalog/v1/mystic_fox/model.glb",
+      "model3dBytes": 59692,
+      "model3dSha256": "a38a1e6b375c07e61ca14dd07b5eaad3a53698c5606e79b167871592affb703f",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "bubble_otter": {
+      "speciesId": "bubble_otter",
+      "model3dUrl": "/pets/catalog/v1/bubble_otter/model.glb",
+      "model3dBytes": 62848,
+      "model3dSha256": "e271ac9b4678deff59f5a2a88d8d92e6890afe5ce69cee87b090a276690ea097",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "minty_seal": {
+      "speciesId": "minty_seal",
+      "model3dUrl": "/pets/catalog/v1/minty_seal/model.glb",
+      "model3dBytes": 61208,
+      "model3dSha256": "8c148e7a644d93ec5f96cf935e1ba83eb0b7ca521a0d9421ec2545666e21b373",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "sparkle_axolotl": {
+      "speciesId": "sparkle_axolotl",
+      "model3dUrl": "/pets/catalog/v1/sparkle_axolotl/model.glb",
+      "model3dBytes": 72720,
+      "model3dSha256": "a238918d40c093f3d3ec0fb785d8a18d0242cee616c9f168becee5210cc1e1a4",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "crystal_penguin": {
+      "speciesId": "crystal_penguin",
+      "model3dUrl": "/pets/catalog/v1/crystal_penguin/model.glb",
+      "model3dBytes": 59996,
+      "model3dSha256": "761eaeae3f9987c274a4fc41c711ea9f72c870d0bd9e94a17898afc45c5570e8",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "fluffy_corgi": {
+      "speciesId": "fluffy_corgi",
+      "model3dUrl": "/pets/catalog/v1/fluffy_corgi/model.glb",
+      "model3dBytes": 62712,
+      "model3dSha256": "4d694ef98948e01fa58c8d16b9dfd4480f2da952129181cbb2ea6b0e46ef5646",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "cozy_capybara": {
+      "speciesId": "cozy_capybara",
+      "model3dUrl": "/pets/catalog/v1/cozy_capybara/model.glb",
+      "model3dBytes": 62864,
+      "model3dSha256": "0645239299f5851a96417bb4a7bc2891f8e258fbec9e2b7ed48b0e7dc2d7edf6",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "blaze_lion_cub": {
+      "speciesId": "blaze_lion_cub",
+      "model3dUrl": "/pets/catalog/v1/blaze_lion_cub/model.glb",
+      "model3dBytes": 59784,
+      "model3dSha256": "bc1b365c46abcb181f7b29675b38b94e75e7003bfbf0642a6a4f23f9a60e026c",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "kungfu_redpanda": {
+      "speciesId": "kungfu_redpanda",
+      "model3dUrl": "/pets/catalog/v1/kungfu_redpanda/model.glb",
+      "model3dBytes": 59792,
+      "model3dSha256": "b5335a3c1cdef34dbc276950d9933360a2a82d16ce48fdb922a5defd5227216c",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "sprout_frog": {
+      "speciesId": "sprout_frog",
+      "model3dUrl": "/pets/catalog/v1/sprout_frog/model.glb",
+      "model3dBytes": 64536,
+      "model3dSha256": "f2d8c7b803fdac476481f26e48123151c04f4f1810a26ed3aa1aaee5fef9c37e",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    },
+    "astro_puppy": {
+      "speciesId": "astro_puppy",
+      "model3dUrl": "/pets/catalog/v1/astro_puppy/model.glb",
+      "model3dBytes": 66124,
+      "model3dSha256": "8f4fbcc5788b8f31a69cd6a399ed6f8e803d07f9f06c47367861602313d4b6b8",
+      "source": "starter-glb",
+      "animations": [
+        "Idle",
+        "HappyHop"
+      ]
+    }
+  }
+}

@@ -1,0 +1,161 @@
+# =============================================================================
+# Firmware Build & Test — ESP32-S3 + native unit tests
+# Self-hosted Linux. Toolchains live on the runner disk (NOT actions/cache —
+# uploading ~/.platformio to GitHub cache took 30+ min for no benefit).
+# If jobs sit queued forever or fail with empty steps, the runner process on
+# the self-hosted Linux runner likely died mid-setup — restart actions.runner / the host service.
+# =============================================================================
+name: Firmware Build & Test
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'hub/**'
+      - 'sim/**'
+      - 'platformio.ini'
+      - 'scripts/pio_*.py'
+      - 'scripts/security/**'
+      - 'extras/hw_test_demo/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'hub/**'
+      - 'sim/**'
+      - 'platformio.ini'
+      - 'scripts/pio_*.py'
+      - 'scripts/security/**'
+      - 'extras/hw_test_demo/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+# Per-workflow concurrency (see app-ci.yml — shared groups cancel sibling pendings).
+concurrency:
+  group: firmware-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    name: ESP32-S3 Firmware Build
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 45
+
+    env:
+      PLATFORMIO_BUILD_CACHE_DIR: ${{ github.workspace }}/.pio/build_cache
+      PLATFORMIO_SETTING_ENABLE_CACHE: "true"
+      PIO_PARALLEL_JOBS: "1"
+
+    steps:
+      - name: Memory Diagnostic (Pre-Build)
+        run: |
+          echo "=== CPU / Memory / Disk ==="
+          nproc 2>/dev/null || true
+          free -h
+          df -h /
+          avail_kb=$(df -Pk / | awk 'NR==2{print $4}')
+          if [[ -n "$avail_kb" && "$avail_kb" -lt 2097152 ]]; then
+            echo "::warning::Low disk (${avail_kb}KB free) — pruning PlatformIO build dirs under _work"
+            work_root="$(cd "${GITHUB_WORKSPACE}/.." && pwd)"
+            find "$work_root" -type d -path '*/.pio/build' -prune -exec rm -rf {} + 2>/dev/null || true
+            rm -rf /tmp/pio* /tmp/arduino* 2>/dev/null || true
+            df -h /
+          fi
+
+      - name: Allocate 2GB Swap Space
+        run: |
+          if sudo -n true 2>/dev/null; then
+            if [ -f /swapfile_ci ]; then
+              sudo swapoff /swapfile_ci 2>/dev/null || true
+              sudo rm -f /swapfile_ci 2>/dev/null || true
+            fi
+            sudo fallocate -l 2G /swapfile_ci 2>/dev/null || sudo dd if=/dev/zero of=/swapfile_ci bs=1M count=2048 status=none
+            sudo chmod 600 /swapfile_ci
+            sudo mkswap /swapfile_ci
+            sudo swapon /swapfile_ci
+            sudo sysctl vm.swappiness=60 2>/dev/null || true
+          else
+            echo "::notice::No passwordless sudo — using host swap"
+          fi
+          free -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Keep .pio object cache on the runner between runs.
+          clean: false
+
+      - name: Ensure Python 3 & Pip
+        run: |
+          if ! command -v python3 >/dev/null 2>&1; then
+            if sudo -n true 2>/dev/null; then
+              sudo apt-get update -qq 2>/dev/null || true
+              sudo apt-get install -y python3 python3-pip python3-venv 2>/dev/null || true
+            fi
+          fi
+          mkdir -p "$HOME/.local/bin"
+          if ! command -v python >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+            ln -sf "$(which python3)" "$HOME/.local/bin/python" 2>/dev/null || true
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          which python3
+          python3 --version
+
+      - name: Install PlatformIO Core
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v pio >/dev/null 2>&1; then
+            python3 -m pip install --user platformio \
+              || python3 -m pip install --user --break-system-packages platformio \
+              || python3 -m pip install --break-system-packages platformio
+          fi
+          hash -r 2>/dev/null || true
+          if ! command -v pio >/dev/null 2>&1; then
+            if python3 -m platformio --version >/dev/null 2>&1; then
+              printf '%s\n' '#!/usr/bin/env bash' 'exec python3 -m platformio "$@"' > "$HOME/.local/bin/pio"
+              chmod +x "$HOME/.local/bin/pio"
+            else
+              echo "::error::PlatformIO install failed; pio not on PATH"
+              exit 1
+            fi
+          fi
+          pio --version
+
+      - name: Build ESP32-S3 Firmware (wt32-sc01-plus)
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          pio run -e wt32-sc01-plus -j "${{ env.PIO_PARALLEL_JOBS }}"
+
+      - name: Build Hardware Diagnostics Firmware (hw-test)
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          pio run -e hw-test -j "${{ env.PIO_PARALLEL_JOBS }}"
+
+      - name: Run Native Unit Tests
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          # pio test has no -j; do not swallow failures.
+          pio test -e native --verbose
+
+      - name: Upload Firmware Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wt32-sc01-plus-firmware
+          path: |
+            .pio/build/wt32-sc01-plus/firmware.bin
+            .pio/build/wt32-sc01-plus/firmware.signed.bin
+            .pio/build/wt32-sc01-plus/partitions.bin
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Remove 2GB Swap Space
+        if: always()
+        run: |
+          if sudo -n true 2>/dev/null && [ -f /swapfile_ci ]; then
+            sudo swapoff /swapfile_ci 2>/dev/null || true
+            sudo rm -f /swapfile_ci 2>/dev/null || true
+          fi
+          free -h

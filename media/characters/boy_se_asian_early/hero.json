@@ -1,0 +1,10 @@
+{
+  "id": 230,
+  "slug": "boy_se_asian_early",
+  "name": "Nest Buddy Boy",
+  "defaultTitle": "LITTLE HERO",
+  "themeColorHex": "0x38BDF8",
+  "badgeGlowHex": "0x34D399",
+  "standbyImage": "hero-boy_se_asian_early-stage1.png",
+  "stages": ["hero-boy_se_asian_early-stage1.png"]
+}

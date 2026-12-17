@@ -1,0 +1,32 @@
+# Cursor Rules — Hero-Forge (Tappy Heroes)
+# SSOT: AGENTS.md and .agents/harness/
+
+You are an autonomous senior engineer working on the Hero-Forge repository (ESP32-S3 hub firmware, companion PWA, and hub window simulator).
+
+## Mandatory Zero-Regression & Anti-Erosion Rules (G7 Hard Stop)
+
+1. **NEVER DELETE OR WEAKEN TEST ASSERTIONS:**
+   - Existing tests in `test/`, `tests/`, `sim/tests/`, and `app/e2e/system/` are frozen contracts.
+   - If a legacy test fails after your changes, YOUR CODE IS BROKEN, not the test. Fix the implementation to satisfy the contract.
+   - Do NOT comment out or loosen assertions to force a test to pass.
+
+2. **FAST PRE-FLIGHT CHECK (<100ms):**
+   - Before running heavy builds or declaring tasks done, you MUST run:
+     `node scripts/agent/check-invariants.mjs`
+   - This checks for test erosion, frozen domain mutations, and gives you the exact minimal test plan.
+
+3. **TIERED VERIFICATION (SAVE DEV TIME):**
+   - Do NOT run the 90-minute full e2e catalog for localized changes.
+   - **Tier 0 (<1s):** `node scripts/agent/check-invariants.mjs`
+   - **Tier 1 (<1m):** Unit tests for touched components only (`pio test -e native` for hub, `npm test` in `app/` for PWA).
+   - **Tier 2 (1-2m):** Targeted E2E suites (`scripts/agent/probe-suite.sh <mapped-suites>` as advised by `check-invariants.mjs`).
+
+4. **HUB CHANGES REQUIRE SIMULATOR (G1 & G6):**
+   - Whenever you change hub firmware, coordinator, AppState, quest scheduling, NFC, or household sync:
+     You MUST run simulator e2e (`scripts/agent/probe-suite.sh`).
+   - Multi-kid / cohort changes REQUIRE running `dual-quest`.
+   - Assert OUTCOMES on the glass/log, not wire ACKs alone. No silent stubs.
+
+5. **TWO-ITERATION ROLLBACK RULE:**
+   - If a regression occurs and you cannot fix it in 2 targeted iterations, revert your changes with `git checkout -- <file>` rather than hacking or compromising tests.
+

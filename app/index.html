@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F5F7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Tappy Heroes — parent companion for the Hero Hub and Quest Bands." />
+    <title>Tappy Heroes</title>
+    <script>
+      (function () {
+        try {
+          var KEY = 'tappyheroes.themeMode';
+          var mode = localStorage.getItem(KEY) || 'auto';
+          var hour = new Date().getHours();
+          var night = mode === 'night' || (mode !== 'day' && (hour >= 19 || hour < 7));
+          var root = document.documentElement;
+          if (night) {
+            root.classList.add('dark');
+            root.dataset.theme = 'night';
+            root.style.colorScheme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#12171E');
+            var status = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+            if (status) status.setAttribute('content', 'black-translucent');
+          } else {
+            root.dataset.theme = 'day';
+            root.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-cream text-cream-ink font-sans antialiased select-none">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "baseUrl": "https://api.meta.ai/v1",
+    "apiKeyEnv": "META_MODEL_API_KEY"
+  },
+  "aliases": {
+    "evo-class-fast": { "provider": "meta", "model": "muse-spark-1.3" },
+    "evo-class-strong": { "provider": "meta", "model": "muse-spark-1.3" },
+    "evo-class-local": {
+      "provider": "openai-compatible",
+      "model": "gpt-4o-mini",
+      "note": "Coach-parity emergency fallback"
+    },
+    "evo-face-25d": { "provider": "meta-muse-image", "model": "muse-image-1.0" },
+    "evo-face-fast": { "provider": "meta-muse-image", "model": "muse-image-1.0" },
+    "evo-kit-only": { "provider": "classkit", "model": "static-plates-v1" },
+    "evo-congrats": { "provider": "stock", "model": "congrats-templates-v1" },
+    "evo-silent": { "provider": "stock", "model": "silent-200ms" }
+  },
+  "fallbackChains": {
+    "class": ["evo-class-fast", "evo-class-local", "rules"],
+    "image": ["evo-face-25d", "evo-kit-only"],
+    "tts": ["evo-congrats", "evo-silent"]
+  }
+}

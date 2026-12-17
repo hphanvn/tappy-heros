@@ -1,0 +1,20 @@
+# Cloudflare Worker for public OTA GETs + authenticated PUTs (R2).
+# Deploy: wrangler deploy -c scripts/cdn/wrangler.ota-cdn.toml
+#
+# Prerequisites:
+#   - R2 bucket tappyheroes-ota
+#   - Route or custom domain so https://cdn.kiddoji.com/ota/* hits this worker
+#     (or use R2 custom domain for GET and this worker only for PUT)
+
+name = "tappyheroes-ota-cdn"
+main = "ota-cdn-worker.js"
+compatibility_date = "2024-09-01"
+
+[[r2_buckets]]
+binding = "OTA_BUCKET"
+bucket_name = "tappyheroes-ota"
+
+[vars]
+CDN_PUBLIC_BASE = "https://cdn.kiddoji.com"
+# Set UPLOAD_TOKEN as a secret:
+#   wrangler secret put UPLOAD_TOKEN -c scripts/cdn/wrangler.ota-cdn.toml

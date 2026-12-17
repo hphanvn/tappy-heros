@@ -1,0 +1,9 @@
+name = "tappyheroes-coach-gateway"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+# Set secrets via: wrangler secret put COACH_UPSTREAM_API_KEY
+#                  wrangler secret put COACH_GATEWAY_TOKEN
+#
+# [vars]
+# COACH_UPSTREAM_BASE = "https://api.openai.com/v1"

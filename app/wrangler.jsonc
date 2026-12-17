@@ -1,0 +1,33 @@
+{
+  // Local / app-root Wrangler config (assets relative to this file).
+  // Cloudflare Workers Builds deploys from the *repo* root with
+  // `npx wrangler versions upload`, so the canonical deploy config is
+  // ../wrangler.jsonc (assets.directory = ./app/dist). Keep both in sync.
+  "name": "tappy-heroes",
+  "main": "./workers/edge.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HOUSEHOLD_COORDINATOR",
+        "class_name": "HouseholdCoordinatorDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["HouseholdCoordinatorDO"]
+    }
+  ],
+  "previews": {}
+}

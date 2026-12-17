@@ -1,0 +1,212 @@
+{
+  "$comment": "Path glob → system-e2e suite ids. Used by suites-for-diff.sh. First matching rules accumulate (union). Order does not matter.",
+  "default_hub_suites": ["nfc-lifecycle"],
+  "rules": [
+    {
+      "globs": ["hub/**", "sim/**"],
+      "suites": ["nfc-lifecycle"],
+      "note": "Baseline glass/NFC probe for any hub or sim change"
+    },
+    {
+      "globs": [
+        "hub/**/*AppState*",
+        "hub/**/*QuestScheduler*",
+        "hub/**/*Coordinator*",
+        "hub/**/*cohort*",
+        "hub/**/*Cohort*",
+        "docs/tech-design/dual-quest*",
+        "docs/tech-design/multi-kid*"
+      ],
+      "suites": ["dual-quest", "nfc-lifecycle"],
+      "note": "Multi-kid / cohort / shared quest"
+    },
+    {
+      "globs": [
+        "hub/**/*Mqtt*",
+        "hub/**/*mqtt*",
+        "hub/**/*Cloud*",
+        "hub/**/*Sync*",
+        "docs/tech-design/sync_*"
+      ],
+      "suites": ["pair-sync", "empty-fanout"],
+      "note": "Household sync ingest / MQTT adapters"
+    },
+    {
+      "globs": [
+        "hub/**/*Ota*",
+        "hub/**/*ota*",
+        "hub/**/*Firmware*",
+        "sim/**/*Ota*",
+        "app/src/**/*Firmware*",
+        "app/src/**/*HubFirmware*",
+        "app/e2e/system/suites/ota-mqtt.mjs"
+      ],
+      "suites": ["ota-mqtt", "nfc-lifecycle"],
+      "note": "Remote OTA / FIRMWARE_UPDATE path"
+    },
+    {
+      "globs": ["hub/**/*Nfc*", "hub/**/*nfc*", "hub/test/**/nfc/**"],
+      "suites": ["nfc-lifecycle"],
+      "note": "NFC hardware path"
+    },
+    {
+      "globs": [
+        "hub/**/*evolution*",
+        "hub/**/*Evolution*",
+        "hub/**/*evo*",
+        "docs/tech-design/ai-hero-evolution*",
+        "scripts/system-e2e/EVOLUTION*"
+      ],
+      "suites": [
+        "evo-manifest-sync",
+        "evo-dual-child",
+        "evo-mqtt-budget",
+        "evo-prefetch-sim",
+        "evo-nfc-swap"
+      ],
+      "note": "Evolution firmware path"
+    },
+    {
+      "globs": [
+        "hub/**/*Collection*",
+        "hub/**/*collection*",
+        "hub/**/TappyHeroesCoordinator*",
+        "hub/**/AppState*",
+        "hub/**/ChildProfile*",
+        "hub/**/SyntheticEvolutionFetcher*",
+        "app/src/domain/pets/**",
+        "app/src/domain/services/HouseholdQuestSync*",
+        "app/e2e/system/suites/hub-collection*"
+      ],
+      "suites": ["hub-collection"],
+      "note": "Collection screen / Pet Arena pack sync"
+    },
+    {
+      "globs": [
+        "app/src/**/*quest*",
+        "app/src/**/*Quest*",
+        "app/src/**/*sync*",
+        "app/src/**/*Sync*",
+        "app/src/**/*mqtt*",
+        "app/src/**/*Mqtt*"
+      ],
+      "suites": ["quest-crud-sync", "pair-sync"],
+      "note": "PWA desired-state / sync clients"
+    },
+    {
+      "globs": [
+        "app/src/**/*review*",
+        "app/src/**/*Review*",
+        "app/src/**/*outcome*",
+        "app/src/**/*Outcome*"
+      ],
+      "suites": ["quest-complete-review"],
+      "needsPwa": true,
+      "note": "Review / QUEST_OUTCOME UI"
+    },
+    {
+      "globs": [
+        "app/src/**/*point*",
+        "app/src/**/*Point*",
+        "app/src/**/*ledger*",
+        "app/src/**/*Ledger*",
+        "app/src/**/*boss*",
+        "app/src/**/*Boss*"
+      ],
+      "suites": ["gameplay-pwa-loop", "gameplay-boss-reconcile"],
+      "needsPwa": true,
+      "note": "Gameplay points / boss"
+    },
+    {
+      "globs": [
+        "app/src/**/*evolution*",
+        "app/src/**/*Evolution*",
+        "app/src/**/*evo*",
+        "workers/**"
+      ],
+      "suites": ["evo-manifest-sync", "evo-pwa-approve"],
+      "needsPwa": true,
+      "note": "Evolution PWA / workers"
+    },
+    {
+      "globs": [
+        "app/src/**/*pair*",
+        "app/src/**/*Pair*",
+        "app/src/**/*onboard*",
+        "app/src/**/*child*",
+        "app/src/**/*Child*",
+        "app/src/**/*HubPairing*",
+        "app/src/ui/components/MoreTab.tsx",
+        "app/src/ui/components/UnpairCodeModal.tsx"
+      ],
+      "suites": [
+        "pwa-onboard-pair",
+        "pwa-pair-unpair-storage",
+        "pair-unpair-mqtt",
+        "pwa-smoke",
+        "pwa-cancel-unhappy"
+      ],
+      "needsPwa": true,
+      "note": "Onboarding / pair / unpair / phone storage UI"
+    },
+    {
+      "globs": [
+        "app/src/ui/components/ChildrenPage.tsx",
+        "app/src/ui/components/AddChildModal.tsx",
+        "app/src/ui/components/QuestsPage.tsx",
+        "app/src/ui/components/QuestBandsTab.tsx",
+        "app/src/ui/components/ParentalGateModal.tsx",
+        "app/src/ui/components/UnpairCodeModal.tsx",
+        "app/src/ui/components/HardwareOnboardingModal.tsx",
+        "app/e2e/system/suites/pwa-cancel-unhappy.mjs",
+        "app/e2e/system/pwa-helpers.mjs"
+      ],
+      "suites": ["pwa-cancel-unhappy", "pwa-smoke"],
+      "needsPwa": true,
+      "note": "Cancel / abort unhappy paths in PWA sheets"
+    },
+    {
+      "globs": [
+        "app/e2e/system/**",
+        "scripts/system-e2e/**",
+        "scripts/agent/**",
+        ".agents/harness/**",
+        ".agents/skills/hub-sim-e2e/**",
+        ".agents/skills/dual-quest/**",
+        "AGENTS.md"
+      ],
+      "suites": ["pair-sync", "nfc-lifecycle"],
+      "note": "Harness / e2e infra — smoke the stack still works"
+    },
+    {
+      "globs": [".agents/skills/dual-quest/**", "docs/tech-design/dual-quest*"],
+      "suites": ["dual-quest"],
+      "note": "Dual-quest skill or docs"
+    },
+    {
+      "globs": [".agents/skills/evo-pipeline/**"],
+      "suites": ["evo-manifest-sync"],
+      "note": "Evo skill changes"
+    },
+    {
+      "globs": [".agents/skills/mqtt-household-sync/**"],
+      "suites": ["pair-sync", "empty-fanout"],
+      "note": "MQTT skill changes"
+    },
+    {
+      "globs": [
+        "app/workers/**",
+        "app/src/adapters/household/**",
+        "app/src/domain/services/HouseholdSnapshotCodec*",
+        "app/src/ui/hooks/useEditLock*",
+        "app/src/ui/components/EditLockBanner*",
+        "app/src/ui/components/CoParentInviteModal*",
+        "app/e2e/system/suites/dual-parent-hub.mjs",
+        "app/e2e/system/suites/pwa-dual-parent-sync.mjs"
+      ],
+      "suites": ["dual-parent-hub", "pwa-dual-parent-sync"],
+      "needsPwa": true,
+      "note": "Dual-parent DO sync, single-writer lock & parent badge"
+    }
+  ]
+}

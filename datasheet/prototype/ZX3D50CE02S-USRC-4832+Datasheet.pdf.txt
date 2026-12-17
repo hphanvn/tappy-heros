@@ -1,0 +1,248 @@
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+Smart Panlee
+Smart Serial LCD Display
+ZX3D50CE02S-USRC-4832
+（SC01 PLUS）
+
+-- 1 of 14 --
+
+1
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+Revision History:
+Date 	Modified by 	Description
+August 1, 2022 	First release
+September 22, 2022 	Hades 	Added firmware burning and GUI designer
+September 27, 2022 	Hades 	Document layout revisions
+Model Naming Description:
+Model 	Description 	Remark
+ZX3D50CE02S-USRC-P58 58pcs per carton, with plastic packaging
+containers
+ZX3D50CE02S-USRC-4832 Stand-alone development board, no
+packaging included
+
+-- 2 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+2
+Features:
+1. 	Support rapid prototyping
+2. 	WT32-S3-WROVER-N4R2, N8R2, or N16R2
+Core Materials (Tab. 0):
+No. 	Name 	Model 	Remark
+1 	ESP32-S3 module 	WT32-S3-WROVER-2-N8R2
+2
+3
+
+-- 3 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+3
+Hardware Interface:
+Fig.1 Hardware Interface
+Interface Description:
+
+-- 4 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+4
+[1] Debug Interface (Tab. 1)
+Pin 	Description 	Module Pin 	Voltage Range 	Remark
+1 	+5V 	- 	5V
+2 	+3.3V 	- 	3.3V For reference, not for
+power input
+3 	ESP_TXD 	TXD0 	3.3V TTL
+4 	ESP_RXD 	RXD0 	3.3V TTL
+5 	EN 	EN 	0-3.3V 	Chip enable
+6 	BOOT 	GPIO 0 	0-3.3V
+7 	GND 	GND 	0V 	Ground
+[2] Extended IO Interface (Tab. 2)
+Pin 	Description 	Module Pin 	Voltage Range 	Remark
+1 	+5V 	- 	5V±5% Power supply or output
+voltage
+2 	GND 	- 	0V 	Ground
+3 	EXT_IO1 	GPIO 10 	0-3.3V
+Extended IO
+4 	EXT_IO2 	GPIO 11 	0-3.3V
+5 	EXT_IO3 	GPIO 12 	0-3.3V
+6 	EXT_IO4 	GPIO 13 	0-3.3V
+7 	EXT_IO5 	GPIO 14 	0-3.3V
+8 	EXT_IO6 	GPIO 21 	0-3.3V
+[3] Speaker Connector (Tab.3)
+Pin 	Description 	Remark
+
+-- 5 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+5
+1 	SPK+ 	Speaker positive
+2 	SPK- 	Speaker negative
+[4] SD Card Interface (Tab.4)
+Description 	Module Pin 	Remark
+SD_CS 	GPIO 41 	SD card chip selection
+SD_DI（MOSI） 	GPIO 40 	SD card data input
+SD_CLK 	GPIO 39 	SD card clock
+SD_DO（MISO） 	GPIO 38 	SD card data output
+[5] LCD Interface (Tab. 5)
+Description 	Module Pin 	Remark
+BL_PWM 	GPIO 45 	Backlight control, active high
+LCD_RESET 	GPIO 4 	LCD reset, multiplexed with touch reset
+LCD_RS 	GPIO 0 	Command/Data selection
+LCD_WR 	GPIO 47 	Write clock
+LCD_TE 	GPIO 48 	Frame sync
+LCD_DB0 	GPIO 9
+LCD data interface, 8bit MCU (8080)
+LCD_DB1 	GPIO 46
+LCD_DB2 	GPIO 3
+LCD_DB3 	GPIO 8
+LCD_DB4 	GPIO 18
+LCD_DB5 	GPIO 17
+LCD_DB6 	GPIO 16
+LCD_DB7 	GPIO 15
+
+-- 6 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+6
+TP_INT 	GPIO 7 	Touch interrupt
+TP_SDA 	GPIO 6 	Touch IIC data
+TP_SCL 	GPIO 5 	Touch IIC clock
+TP_RST 	GPIO 4 	Touch reset, multiplexed with LCD reset
+[6] RS485 Interface (Tab. 6)
+Pin 	Description 	Remark
+1 	RS485-A 	RS485 bus
+2 	RS485-B 	SD card data input
+3 	GND 	Ground
+4 	+5V 	Power supply or output voltage
+Hardware Peripherals:
+Peripheral Name 	Description
+Audio amplifier 	IIS, 2.5W @4R
+LCD with touch panel 3.5 Inch capacitive touchscreen fully fit LCD screen, resolution
+480*320, 8080 interface
+SD card 	SD card using SPI interface
+RS485 	Serial interface with flow control
+[1] Audio Amplifier (IIS interface) (Tab.7)
+Description 	Module Pin
+LRCK 	GPIO 35
+
+-- 7 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+7
+BCLK 	GPIO 36
+DOUT 	GPIO 37
+[2] RS485 Differential Data Transmission (Tab.8)
+Description 	Module Pin
+RXD 	GPIO 1
+RTS 	GPIO 2
+TXD 	GPIO 42
+Electrical Parameters (Tab.9)
+Parameter 	Test conditions 	Min. 	Typical 	Max. 	Unit
+Operating
+Voltage - 	4.7 	5.0 	5.5 	V
+Operating
+current
+USB provides 5V
+power, with maximum
+backlight brightness
+170 	175 	190 	mA
+
+-- 8 of 14 --
+
+8
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+Schematic：
+
+-- 9 of 14 --
+
+9
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+Specification Parameters:
+[1] LCD Parameters (Tab. 10)
+Display Type 	LCD
+Driver IC Model 	ST7796UI
+Viewing Angle 	FULL
+Resolution 	480*320
+Interface 	MCU8080 8Bit
+Color 	RGB565
+Backlight Mode
+Backlight Brightness
+[2] Touch Parameters (Tab.11)
+Touchscreen Type 	Capacitive touch
+Driver IC Model 	FT6336U
+Interface 	I2C
+Touchscreen Structure 	G+F
+Touch Mode 	Single touch
+Surface Hardness 	＞6H
+Light Transmittance
+Outline Dimensional Drawing (Fig.2)
+
+-- 10 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+1
+Firmware Burning：
+1. 	Connect the downloader (ZXACC-ESPDB) via a USB-Type C cable. And then connect the
+
+-- 11 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+1
+ZX3D50CE02S board with the downloader (ZXACC-ESPDB) through an MX1.25-7P cable.
+As the downloader (ZXACC-ESPDB) has automatic data flow processing capabilities, the
+firmware can be downloaded automatically through the ESP32 Flash Download Tools.
+Fig.3
+2. 	As shown in Fig.4: Select the firmware path at mark 1, and
+then fill in the burning address, usually 0X00. Note that
+this checkbox must be checked; Set the crystal frequency
+to be 40MHz at mark 2; Select 32Mbit for Flash size at
+mark 3; Select DIO for SPI MODE at mark 4; Select the
+COM port number recognized by the computer at mark 5;
+Select the baud rate at mark 6 (the higher the value is, the
+faster 	the 	firmware 	will 	be 	downloaded. 	Max.
+1152000bps).
+3. 	After the previous configuration, click START at mark 7 to
+start burning the firmware.
+4. 	Complete the above steps, and then press the reset
+button on the back of the development board to start
+running the firmware you just burned.
+Fig.4
+
+-- 12 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+1
+Online GUI Designer:
+Users can use our online GUI designer platform, which is similar to MIT APP Inventor, to
+realize the rapid GUI development with building blocks. Currently, the platform has
+perfected the graphic interface development, and more driver code blocks will be further
+improved in the future.
+Login Page: http://8ms.xyz/login
+User Manual: https://doc.smartpanle.cn/ESP32-S3/index.html
+Fig.5
+Fig.6
+
+-- 13 of 14 --
+
+ZX3D50CE02S-USRC-4832 Datasheet
+Shenzhen QM Smart Panlee Technology Co., Ltd.
+1
+Contact Us
+URL: http://www. panel-tag.cn/
+E-mail: panlee@smartpanle.com
+Get Samples: https://shop212317088.taobao.com/
+Wechat Official Account: Smartpanle
+
+-- 14 of 14 --
+

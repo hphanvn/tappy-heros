@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers Builds should use Root directory = workers/gemini-gateway
+  // (or Root=/ with `npx wrangler … -c workers/gemini-gateway/wrangler.jsonc`).
+  // Do not deploy this Worker from the repo-root wrangler.jsonc (that file is tappy-heroes).
+  // Force rebuild bump: 2026-10-22 — add previews block for Workers Builds PR checks.
+  "name": "tappyheroes-gemini-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-09-23",
+  // Required by `wrangler preview` on non-master branches. Secrets still come from
+  // the dashboard Preview settings (not inherited from production).
+  "previews": {}
+  // Secrets (wrangler secret put):
+  //   GEMINI_API_KEY
+  //   GEMINI_GATEWAY_TOKEN
+  //   MESHY_API_KEY (optional, for Image-to-3D GLB pets)
+  //   TRIPO_API_KEY (optional, for Image-to-3D GLB pets)
+  // Optional vars:
+  //   GEMINI_OPENAI_BASE, GEMINI_API_BASE, GEMINI_QUEST_MODEL, GEMINI_IMAGE_MODEL,
+  //   MODEL3D_PROVIDER ('meshy' | 'tripo'), MESHY_API_BASE, MESHY_MODEL, TRIPO_API_BASE, TRIPO_MODEL
+}

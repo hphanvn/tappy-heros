@@ -1,0 +1,45 @@
+{
+  "name": "tappyheroes-companion-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode development",
+    "build": "tsc -b && vite build --mode development",
+    "build:dev": "tsc -b && vite build --mode development",
+    "build:release": "tsc -b && vite build --mode production",
+    "preview": "vite preview",
+    "preview:release": "vite preview --mode production",
+    "test": "vitest run",
+    "check:invariants": "node ../scripts/agent/check-invariants.mjs",
+    "test:system": "node ./e2e/system/run-suite.mjs",
+    "test:system:all": "node ./e2e/system/run-suite.mjs all"
+  },
+  "dependencies": {
+    "@stripe/stripe-js": "^4.1.0",
+    "clsx": "^2.1.1",
+    "idb": "^8.0.0",
+    "lucide-react": "^0.439.0",
+    "mqtt": "^5.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "tailwind-merge": "^2.5.2",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-router-dom": "^5.3.3",
+    "@types/three": "^0.183.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "playwright": "^1.63.0",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.3",
+    "vite-plugin-pwa": "^0.20.5",
+    "vitest": "^2.0.5"
+  }
+}

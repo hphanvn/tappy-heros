@@ -1,0 +1,2 @@
+# SPA fallback is handled by app/wrangler.jsonc (assets.not_found_handling = "single-page-application").
+# A "/* /index.html 200" rule here conflicts with that and causes an infinite-redirect deploy error.

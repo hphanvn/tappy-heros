@@ -1,0 +1,12 @@
+{
+  "id": 101,
+  "slug": "dragon",
+  "name": "Ignis the Baby Dragon",
+  "defaultTitle": "DRAGON PALADIN",
+  "themeColorHex": "0xF59E0B",
+  "badgeGlowHex": "0x10B981",
+  "standbyImage": "hero-dragon-stage1.png",
+  "stages": [
+    "hero-dragon-stage1.png"
+  ]
+}

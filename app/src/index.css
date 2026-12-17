@@ -1,0 +1,1203 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * 2026 Apple × Learning-OS language
+ * Soft periwinkle canvas, mint brand, squircles, airy glass, solid CTAs.
+ */
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+  --forge-canvas: #E9EDF5;
+  --forge-ink: #111827;
+  --forge-accent: #0F766E;
+  --forge-glow-a: rgba(125, 168, 255, 0.28);
+  --forge-glow-b: rgba(45, 212, 191, 0.20);
+  --forge-glow-c: rgba(251, 146, 160, 0.14);
+  /* Apple-soft but readable on light periwinkle canvas */
+  --forge-shadow:
+    0 1px 2px rgba(17, 24, 39, 0.05),
+    0 6px 14px rgba(17, 24, 39, 0.07),
+    0 18px 40px -12px rgba(99, 120, 168, 0.38),
+    0 28px 56px -18px rgba(17, 24, 39, 0.10);
+  --forge-shadow-lift:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 2px 8px rgba(17, 24, 39, 0.05),
+    0 12px 28px rgba(15, 118, 110, 0.14),
+    0 28px 56px -18px rgba(99, 120, 168, 0.36),
+    0 48px 96px -36px rgba(15, 118, 110, 0.22);
+  --forge-shadow-chrome:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 1px 2px rgba(17, 24, 39, 0.05),
+    0 12px 40px rgba(99, 120, 168, 0.22);
+  --forge-btn-glow: 0 8px 24px -6px rgba(15, 118, 110, 0.45);
+  --forge-solid-glow: 0 8px 24px -6px rgba(17, 24, 39, 0.35);
+  --forge-solid: #111827;
+  --forge-solid-fg: #FFFFFF;
+  --forge-on-mint: #FFFFFF;
+  --forge-ring: rgb(17 24 39 / 0.06);
+  --forge-highlight: rgba(255, 255, 255, 0.85);
+  --forge-radius: 1.75rem;
+  --scrollbar-thumb: #C5CDD9;
+
+  --cream: #E9EDF5;
+  --cream-card: #FFFFFF;
+  --cream-mint: #D4F5EF;
+  --cream-peach: #FFE4E8;
+  --cream-butter: #FEF0C7;
+  --cream-sky: #DCEBFF;
+  --cream-lavender: #E8ECF6;
+  --cream-ink: #111827;
+  --cream-ink-soft: #556278;
+  --cream-border: #D8DEEA;
+
+  --vibrant-coral: #E11D48;
+  --vibrant-mint: #0F766E;
+  --vibrant-sun: #D97706;
+  --vibrant-sky: #3B82F6;
+  --vibrant-grape: #6366F1;
+
+  --mythic-black: #E9EDF5;
+  --mythic-obsidian: #E9EDF5;
+  --mythic-slate: #E9EDF5;
+  --mythic-surface: #FFFFFF;
+  --mythic-border: #D8DEEA;
+  --mythic-muted: #64708B;
+  --mythic-gold: #D97706;
+  --mythic-emerald: #0F766E;
+  --mythic-cyan: #3B82F6;
+  --mythic-crimson: #E11D48;
+  --mythic-purple: #6366F1;
+}
+
+/*
+ * Night — OLED soft charcoal with periwinkle-mint atmosphere.
+ * cream-ink stays the *text* color (light); solid CTAs use --forge-solid.
+ */
+html.dark,
+[data-theme="night"] {
+  color-scheme: dark;
+  --forge-canvas: #0B0F17;
+  --forge-ink: #F4F7FB;
+  --forge-accent: #2DD4BF;
+  --forge-glow-a: rgba(99, 140, 255, 0.18);
+  --forge-glow-b: rgba(45, 212, 191, 0.14);
+  --forge-glow-c: rgba(251, 146, 160, 0.10);
+  --forge-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 28px rgba(0, 0, 0, 0.45),
+    0 28px 56px -18px rgba(0, 0, 0, 0.55);
+  --forge-shadow-lift:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 0 0 1px rgba(45, 212, 191, 0.16),
+    0 10px 28px rgba(45, 212, 191, 0.12),
+    0 28px 56px -16px rgba(0, 0, 0, 0.55),
+    0 48px 88px -28px rgba(45, 212, 191, 0.2);
+  --forge-shadow-chrome:
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.55);
+  --forge-btn-glow: 0 8px 28px -6px rgba(45, 212, 191, 0.45);
+  --forge-solid-glow: 0 8px 24px -6px rgba(244, 247, 251, 0.18);
+  --forge-solid: #F4F7FB;
+  --forge-solid-fg: #0B0F17;
+  --forge-on-mint: #042F2E;
+  --forge-ring: rgb(255 255 255 / 0.10);
+  --forge-highlight: rgba(255, 255, 255, 0.06);
+  --forge-radius: 1.75rem;
+  --scrollbar-thumb: #3D4A5C;
+
+  --cream: #0B0F17;
+  --cream-card: #161D2A;
+  --cream-mint: #1A3F3A;
+  --cream-peach: #3F2430;
+  --cream-butter: #3F3520;
+  --cream-sky: #1A2A45;
+  --cream-lavender: #1E2636;
+  --cream-ink: #F4F7FB;
+  --cream-ink-soft: #B4C0D4;
+  --cream-border: #2A3548;
+
+  --vibrant-coral: #FB7185;
+  --vibrant-mint: #2DD4BF;
+  --vibrant-sun: #FBBF24;
+  --vibrant-sky: #60A5FA;
+  --vibrant-grape: #A5B4FC;
+
+  --mythic-black: #0B0F17;
+  --mythic-obsidian: #0F141F;
+  --mythic-slate: #161D2A;
+  --mythic-surface: #161D2A;
+  --mythic-border: #2A3548;
+  --mythic-muted: #A8B4C8;
+  --mythic-gold: #FBBF24;
+  --mythic-emerald: #2DD4BF;
+  --mythic-cyan: #60A5FA;
+  --mythic-crimson: #FB7185;
+  --mythic-purple: #A5B4FC;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--forge-canvas);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 12% -12%, var(--forge-glow-a), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, var(--forge-glow-b), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 110%, var(--forge-glow-c), transparent 55%);
+  background-attachment: fixed;
+  color: var(--forge-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* iOS body ≈ 17px — parent UI must stay readable at arm’s length */
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overscroll-behavior-y: none;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  position: relative;
+}
+
+/* Soft film grain */
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Floating ambient orbs — Learning-OS cool visual effect */
+body::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: -20% -10%;
+  z-index: 0;
+  background:
+    radial-gradient(circle 28vmax at 18% 22%, color-mix(in srgb, var(--vibrant-sky) 22%, transparent), transparent 70%),
+    radial-gradient(circle 24vmax at 82% 18%, color-mix(in srgb, var(--vibrant-mint) 20%, transparent), transparent 68%),
+    radial-gradient(circle 22vmax at 70% 78%, color-mix(in srgb, var(--vibrant-coral) 12%, transparent), transparent 70%);
+  filter: blur(36px);
+  opacity: 0.7;
+  animation: forge-orb-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+html.dark body::before,
+[data-theme="night"] body::before {
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+}
+html.dark body::after,
+[data-theme="night"] body::after {
+  opacity: 0.48;
+  filter: blur(44px);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+@keyframes mascot-sleep {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+@keyframes mascot-celebrate {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.15) rotate(-6deg); }
+  50% { transform: scale(1.05) rotate(5deg); }
+  75% { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes sparkle-pop {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0.9) rotate(360deg); opacity: 0.85; }
+}
+@keyframes coin-pop {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-28px) scale(1.3); opacity: 0; }
+}
+@keyframes card-tap {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes fire-flicker {
+  0%, 100% { opacity: 0.85; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.15); }
+}
+@keyframes squish-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.88); }
+  65% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes float-up-fade {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-24px) scale(1.25); opacity: 0; }
+}
+@keyframes gentle-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+@keyframes toast-in {
+  from { transform: translateY(14px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* AI generating — parent-visible “something is happening” motion */
+@keyframes ai-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes ai-pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.18); opacity: 0.15; }
+}
+@keyframes ai-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  40% { transform: scale(1.12) rotate(-8deg); opacity: 0.85; }
+  70% { transform: scale(0.96) rotate(6deg); opacity: 1; }
+}
+@keyframes ai-step-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ai-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+/* Premium shell motion */
+/* End on transform:none — any non-none transform (even translateY(0)) creates a
+   containing block for position:fixed descendants and traps page modals. */
+@keyframes forge-page-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes forge-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes forge-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes forge-soft-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 0.9; }
+}
+@keyframes forge-nav-pop {
+  from { transform: scale(0.86); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes forge-shine {
+  0%, 100% { background-position: 140% 0; }
+  45%, 55% { background-position: -40% 0; }
+}
+@keyframes forge-orb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-4%, 3%, 0) scale(1.08); }
+  66% { transform: translate3d(3%, -2%, 0) scale(0.96); }
+  100% { transform: translate3d(1%, 2%, 0) scale(1.03); }
+}
+@keyframes reward-road-dash {
+  to { stroke-dashoffset: -38; }
+}
+@keyframes reward-pin-pulse {
+  0%, 100% { r: 28; opacity: 0.85; }
+  50% { r: 42; opacity: 0.2; }
+}
+@keyframes reward-pin-pulse-inner {
+  0%, 100% { r: 18; opacity: 1; }
+  50% { r: 26; opacity: 0.4; }
+}
+@keyframes reward-pin-glow-halo {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.62; }
+}
+@keyframes reward-traveler-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes reward-shadow-squash {
+  from { transform: scaleX(1); opacity: 0.28; }
+  to { transform: scaleX(1.15); opacity: 0.18; }
+}
+
+/* Nature topo map plate — light gray map paper like the reference */
+.reward-topo-surface {
+  background:
+    radial-gradient(ellipse 70% 55% at 20% 75%, rgba(148, 163, 184, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 75% 25%, rgba(148, 163, 184, 0.1), transparent 55%),
+    linear-gradient(180deg, #F4F6F8 0%, #EEF1F4 55%, #E8ECF0 100%);
+  border: 1px solid color-mix(in srgb, var(--cream-border) 65%, transparent);
+}
+:root[data-theme='night'] .reward-topo-surface,
+.theme-night .reward-topo-surface {
+  background:
+    radial-gradient(ellipse 70% 55% at 20% 75%, rgba(45, 212, 191, 0.06), transparent 60%),
+    linear-gradient(180deg, #1A2230 0%, #151C28 100%);
+}
+
+.reward-road-dash {
+  animation: reward-road-dash 1.8s linear infinite;
+}
+.reward-pin-pulse {
+  animation: reward-pin-pulse 1.8s ease-in-out infinite;
+}
+.reward-pin-pulse-inner {
+  animation: reward-pin-pulse-inner 1.8s ease-in-out infinite;
+}
+.reward-pin-glow-halo {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: reward-pin-glow-halo 1.8s ease-in-out infinite;
+}
+.reward-traveler-bob {
+  animation: reward-traveler-bob 2.2s ease-in-out infinite;
+}
+.reward-kid-face-shadow {
+  transform-origin: 0px 21px;
+  animation: reward-shadow-squash 0.9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reward-road-dash,
+  .reward-pin-pulse,
+  .reward-pin-pulse-inner,
+  .reward-pin-glow-halo,
+  .reward-traveler-bob,
+  .reward-kid-face-shadow {
+    animation: none;
+  }
+}
+
+.animate-mascot-bob { animation: mascot-bob 2.6s ease-in-out infinite; }
+.animate-mascot-sleep { animation: mascot-sleep 3.2s ease-in-out infinite; }
+.animate-mascot-celebrate { animation: mascot-celebrate 0.9s ease-in-out; }
+.animate-sparkle-pop { animation: sparkle-pop 0.7s ease-out forwards; }
+.animate-coin-pop { animation: coin-pop 0.8s ease-out forwards; }
+.animate-card-tap { animation: card-tap 0.35s ease-out; }
+.animate-fire-flicker { animation: fire-flicker 1.4s ease-in-out infinite; }
+.animate-squish-pop { animation: squish-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.animate-float-up-fade { animation: float-up-fade 0.9s ease-out forwards; }
+.animate-gentle-wiggle { animation: gentle-wiggle 0.5s ease-in-out infinite; }
+.animate-toast-in { animation: toast-in 0.4s cubic-bezier(0.32, 0.72, 0, 1); }
+.animate-ai-shimmer { animation: ai-shimmer 1.4s ease-in-out infinite; }
+.animate-ai-pulse-ring { animation: ai-pulse-ring 1.6s ease-in-out infinite; }
+.animate-ai-sparkle { animation: ai-sparkle 1.8s ease-in-out infinite; }
+.animate-ai-step-fade { animation: ai-step-fade 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/*
+ * Parent UI type roles (iOS-inspired). Prefer these over ad-hoc text-[Npx].
+ * Floor: never smaller than footnote (13px / .ui-footnote).
+ */
+.ui-large-title {
+  font-size: 2.125rem;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--cream-ink);
+}
+.ui-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cream-ink);
+}
+.ui-headline {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.014em;
+  color: var(--cream-ink);
+}
+.ui-body {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  color: var(--cream-ink);
+}
+.ui-callout {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream-ink);
+}
+.ui-subhead {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  color: var(--cream-ink-soft);
+}
+.ui-footnote {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  color: var(--cream-ink-soft);
+}
+.ui-section {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cream-ink-soft);
+}
+
+.animate-forge-page {
+  animation: forge-page-in 0.48s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.animate-forge-rise {
+  animation: forge-rise 0.55s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.animate-forge-nav-pop {
+  animation: forge-nav-pop 0.32s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.ai-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.ai-typing-dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--vibrant-sky);
+  animation: ai-dot-bounce 1.1s ease-in-out infinite;
+}
+.ai-typing-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.ai-typing-dots > span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Soft squircle surface — Apple / Learning-OS */
+.forge-surface {
+  position: relative;
+  border-radius: var(--forge-radius);
+  background:
+    linear-gradient(180deg, var(--forge-highlight) 0%, transparent 48%),
+    var(--cream-card);
+  box-shadow: var(--forge-shadow);
+  border: 1px solid color-mix(in srgb, var(--cream-border) 55%, transparent);
+  transition:
+    transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+html.dark .forge-surface,
+[data-theme="night"] .forge-surface {
+  border-color: rgb(255 255 255 / 0.07);
+}
+/*
+ * Premium interactive cards — standalone tappable rows
+ * (Quests, Kids, Today, More, Progress). Phone-first: mint bloom + specular
+ * flash + soft press-in on :active (finger down). No hover-only motion.
+ */
+.forge-surface-interactive {
+  cursor: pointer;
+  will-change: transform, box-shadow;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.forge-surface.forge-surface-interactive::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, white 48%, transparent) 50%,
+    transparent 62%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    background-position 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+html.dark .forge-surface.forge-surface-interactive::after,
+[data-theme='night'] .forge-surface.forge-surface-interactive::after {
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgb(45 212 191 / 0.22) 50%,
+    transparent 64%
+  );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+}
+.forge-surface-interactive:active {
+  transform: scale(0.972);
+  box-shadow: var(--forge-shadow-lift);
+  filter: brightness(1.03);
+}
+.forge-surface.forge-surface-interactive:active {
+  border-color: color-mix(in srgb, var(--vibrant-mint) 42%, var(--cream-border));
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--forge-highlight) 95%, var(--vibrant-mint)) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 50% 0%,
+      color-mix(in srgb, var(--cream-mint) 78%, transparent),
+      transparent 58%
+    ),
+    color-mix(in srgb, var(--cream-card) 88%, var(--cream-mint));
+}
+.forge-surface.forge-surface-interactive:active::after {
+  opacity: 0.75;
+  background-position: -25% 0;
+}
+html.dark .forge-surface.forge-surface-interactive:active,
+[data-theme='night'] .forge-surface.forge-surface-interactive:active {
+  border-color: rgb(45 212 191 / 0.42);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.11) 0%, transparent 48%),
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgb(45 212 191 / 0.18), transparent 58%),
+    color-mix(in srgb, var(--cream-card) 84%, var(--vibrant-mint));
+}
+html.dark .forge-surface.forge-surface-interactive:active::after,
+[data-theme='night'] .forge-surface.forge-surface-interactive:active::after {
+  opacity: 0.9;
+}
+
+/* Floating glass chrome — VisionOS-style dock */
+.forge-chrome {
+  background: color-mix(in srgb, var(--cream-card) 52%, transparent);
+  backdrop-filter: blur(40px) saturate(1.8);
+  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow: var(--forge-shadow-chrome);
+  border: 1px solid color-mix(in srgb, white 70%, var(--cream-border));
+}
+html.dark .forge-chrome,
+[data-theme="night"] .forge-chrome {
+  /* True frosted material — lighter translucency so mesh shows through */
+  background: color-mix(in srgb, var(--cream-card) 38%, transparent);
+  backdrop-filter: blur(48px) saturate(1.9);
+  -webkit-backdrop-filter: blur(48px) saturate(1.9);
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 0 0 0.5px rgba(255, 255, 255, 0.06),
+    0 14px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* Desktop: intentional phone-stage column (not a stranded skinny strip) */
+.forge-stage {
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 768px) {
+  .forge-app-shell {
+    border-radius: 2rem;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--cream-border) 70%, transparent),
+      var(--forge-shadow-lift);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--cream-card) 35%, transparent), transparent 28%),
+      color-mix(in srgb, var(--forge-canvas) 55%, transparent);
+    overflow: clip;
+  }
+  html.dark .forge-app-shell,
+  [data-theme="night"] .forge-app-shell {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 24px 64px -20px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* Soft pastel hero panels */
+.forge-featured {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--forge-radius) + 0.15rem);
+  background:
+    radial-gradient(ellipse 90% 80% at 100% -10%, color-mix(in srgb, var(--vibrant-mint) 28%, transparent), transparent 55%),
+    radial-gradient(ellipse 70% 60% at -10% 110%, color-mix(in srgb, var(--vibrant-sky) 22%, transparent), transparent 50%),
+    linear-gradient(165deg, color-mix(in srgb, var(--cream-mint) 55%, var(--cream-card)), var(--cream-card));
+  box-shadow: var(--forge-shadow-lift);
+  border: 1px solid color-mix(in srgb, var(--vibrant-mint) 18%, var(--cream-border));
+}
+.forge-featured::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, white 28%, transparent) 50%,
+    transparent 62%
+  );
+  background-size: 240% 100%;
+  animation: forge-shine 5.5s ease-in-out infinite;
+  opacity: 0.65;
+}
+
+/* Soft pastel accent tiles (Learning-OS course cards) */
+.forge-tile-mint {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cream-mint) 80%, white), var(--cream-mint));
+  box-shadow: var(--forge-shadow);
+  border: 1px solid color-mix(in srgb, var(--vibrant-mint) 16%, transparent);
+}
+.forge-tile-sky {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cream-sky) 80%, white), var(--cream-sky));
+  box-shadow: var(--forge-shadow);
+  border: 1px solid color-mix(in srgb, var(--vibrant-sky) 16%, transparent);
+}
+.forge-tile-peach {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cream-peach) 80%, white), var(--cream-peach));
+  box-shadow: var(--forge-shadow);
+  border: 1px solid color-mix(in srgb, var(--vibrant-coral) 14%, transparent);
+}
+.forge-tile-butter {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cream-butter) 80%, white), var(--cream-butter));
+  box-shadow: var(--forge-shadow);
+  border: 1px solid color-mix(in srgb, var(--vibrant-sun) 16%, transparent);
+}
+
+.forge-press {
+  transition:
+    transform 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.forge-press:active {
+  transform: scale(0.97);
+}
+
+/* Apple-thick progress rail */
+.forge-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--cream-border) 80%, transparent);
+  overflow: hidden;
+}
+.forge-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--vibrant-mint), color-mix(in srgb, var(--vibrant-mint) 40%, white));
+  transform-origin: left center;
+  animation: forge-progress-fill 0.8s cubic-bezier(0.32, 0.72, 0, 1) both;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--vibrant-mint) 40%, transparent);
+}
+
+/* High-contrast solid CTA — Learning-OS black pill energy */
+.forge-btn-solid {
+  background-color: var(--forge-solid) !important;
+  color: var(--forge-solid-fg) !important;
+  box-shadow: var(--forge-solid-glow);
+  border-radius: 9999px;
+}
+.forge-btn-mint {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, white 22%, var(--vibrant-mint)), var(--vibrant-mint)) !important;
+  background-color: var(--vibrant-mint) !important;
+  color: var(--forge-on-mint) !important;
+  box-shadow: var(--forge-btn-glow);
+  border-radius: 9999px;
+}
+
+/*
+ * Night rescue: many components use `bg-cream-ink text-white` meaning “dark solid”.
+ * In night, cream-ink is the *light text* token — so remap those fills to --forge-solid.
+ */
+html.dark .bg-cream-ink,
+[data-theme="night"] .bg-cream-ink {
+  background-color: var(--forge-solid) !important;
+  color: var(--forge-solid-fg) !important;
+}
+html.dark .bg-cream-ink.text-white,
+html.dark .bg-cream-ink .text-white,
+html.dark button.bg-cream-ink,
+[data-theme="night"] .bg-cream-ink.text-white,
+[data-theme="night"] .bg-cream-ink .text-white,
+[data-theme="night"] button.bg-cream-ink {
+  color: var(--forge-solid-fg) !important;
+}
+
+/* Mint fills keep readable on-fill text in both themes */
+html.dark .bg-vibrant-mint,
+html.dark .bg-mythic-emerald,
+[data-theme="night"] .bg-vibrant-mint,
+[data-theme="night"] .bg-mythic-emerald {
+  color: var(--forge-on-mint) !important;
+}
+html.dark .bg-vibrant-mint.text-white,
+html.dark .bg-vibrant-mint .text-white,
+html.dark button.bg-vibrant-mint,
+[data-theme="night"] .bg-vibrant-mint.text-white,
+[data-theme="night"] .bg-vibrant-mint .text-white,
+[data-theme="night"] button.bg-vibrant-mint {
+  color: var(--forge-on-mint) !important;
+}
+
+/* Black rings vanish on dark surfaces — use theme ring token */
+html.dark .ring-black\/5,
+html.dark .ring-black\/10,
+[data-theme="night"] .ring-black\/5,
+[data-theme="night"] .ring-black\/10 {
+  --tw-ring-color: var(--forge-ring) !important;
+}
+
+/* Accent text on dark cards — lifted for AA-friendly secondary labels */
+html.dark .text-vibrant-mint,
+[data-theme="night"] .text-vibrant-mint {
+  color: #8EE8DC;
+}
+html.dark .text-vibrant-coral,
+[data-theme="night"] .text-vibrant-coral {
+  color: #F5A0A0;
+}
+html.dark .text-vibrant-sun,
+[data-theme="night"] .text-vibrant-sun {
+  color: #F0D06A;
+}
+html.dark .text-vibrant-sky,
+[data-theme="night"] .text-vibrant-sky {
+  color: #7EC4EF;
+}
+
+/* Selected mint wash chips (theme toggle, status pills) need brighter on-tint ink */
+html.dark .bg-cream-mint.text-vibrant-mint,
+[data-theme="night"] .bg-cream-mint.text-vibrant-mint {
+  color: #A8F5EB !important;
+}
+
+/* Hardcoded Tailwind amber (e.g. Coach suggest) — map to night-safe butter/sun */
+html.dark .bg-amber-50,
+[data-theme="night"] .bg-amber-50 {
+  background-color: var(--cream-butter) !important;
+}
+html.dark .text-amber-900,
+[data-theme="night"] .text-amber-900 {
+  color: var(--vibrant-sun) !important;
+}
+html.dark .ring-amber-200\/80,
+[data-theme="night"] .ring-amber-200\/80 {
+  --tw-ring-color: rgb(232 184 74 / 0.35) !important;
+}
+html.dark .bg-white\/60,
+[data-theme="night"] .bg-white\/60 {
+  background-color: rgb(28 36 48 / 0.72) !important;
+}
+
+/*
+ * List dividers — Tailwind divide-*/opacity breaks on CSS-var hex colors
+ * and can render as harsh white in night. Use color-mix instead.
+ */
+.forge-divide > * + * {
+  border-top: 1px solid color-mix(in srgb, var(--cream-ink) 8%, transparent);
+}
+html.dark .forge-divide > * + *,
+[data-theme="night"] .forge-divide > * + * {
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.forge-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.forge-stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.forge-stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.forge-stagger > *:nth-child(4) { animation-delay: 0.17s; }
+.forge-stagger > *:nth-child(5) { animation-delay: 0.22s; }
+.forge-stagger > *:nth-child(6) { animation-delay: 0.27s; }
+.forge-stagger > *:nth-child(7) { animation-delay: 0.32s; }
+.forge-stagger > *:nth-child(8) { animation-delay: 0.37s; }
+
+.forge-online-dot {
+  box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
+  animation: forge-soft-breathe 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ai-shimmer,
+  .animate-ai-pulse-ring,
+  .animate-ai-sparkle,
+  .animate-ai-step-fade,
+  .animate-forge-page,
+  .animate-forge-rise,
+  .animate-forge-nav-pop,
+  .ai-typing-dots > span,
+  .forge-online-dot,
+  .forge-progress > span,
+  .forge-featured::after,
+  body::after {
+    animation: none !important;
+  }
+  .animate-forge-page {
+    filter: none !important;
+  }
+  .forge-surface-interactive:active,
+  .forge-press:active {
+    transform: none !important;
+    filter: none !important;
+  }
+  .forge-surface.forge-surface-interactive::after,
+  .forge-surface.forge-surface-interactive:active::after {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0.5rem);
+}
+
+/*
+ * forge-panel ink remaps — day-era panels used text-white on dark mythic chrome.
+ * Do NOT blanket-remap .text-white to cream-ink in night (breaks solid/mint CTAs).
+ */
+[data-theme="day"] .forge-panel .text-white {
+  color: var(--cream-ink) !important;
+}
+.forge-panel .bg-vibrant-mint,
+.forge-panel .bg-mythic-emerald {
+  color: var(--forge-on-mint) !important;
+}
+.forge-panel .bg-vibrant-mint .text-white,
+.forge-panel .bg-mythic-emerald .text-white,
+.forge-panel button.bg-vibrant-mint,
+.forge-panel button.bg-mythic-emerald {
+  color: var(--forge-on-mint) !important;
+}
+.forge-panel .bg-cream-ink,
+.forge-panel button.bg-cream-ink {
+  background-color: var(--forge-solid) !important;
+  color: var(--forge-solid-fg) !important;
+}
+.forge-panel .bg-black\/40,
+.forge-panel .bg-black\/60 {
+  background-color: var(--cream-lavender) !important;
+}
+.forge-panel .hover\:bg-mythic-slate:hover {
+  background-color: var(--cream) !important;
+}
+
+/* ============================================================================
+ * 2.5D Pet Arena — Volumetric Puppet & Keyframe Physics Choreography
+ * Anchored at feet (50% 88%) for authentic Disney/Pixar squash-and-stretch
+ * ============================================================================ */
+@keyframes pet-kf-idle {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateZ(0deg);
+  }
+  50% {
+    transform: perspective(800px) translateY(-5px) scaleX(1.02) scaleY(0.985) rotateZ(1deg);
+  }
+}
+
+@keyframes pet-kf-sing {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateZ(0deg) rotateY(0deg);
+  }
+  12% {
+    transform: perspective(800px) translateY(4px) scaleX(1.12) scaleY(0.89) rotateZ(-6deg) rotateY(-10deg);
+  }
+  26% {
+    transform: perspective(800px) translateY(-18px) scaleX(0.93) scaleY(1.12) rotateZ(8deg) rotateY(12deg);
+  }
+  40% {
+    transform: perspective(800px) translateY(3px) scaleX(1.1) scaleY(0.91) rotateZ(5deg) rotateY(8deg);
+  }
+  56% {
+    transform: perspective(800px) translateY(-22px) scaleX(0.91) scaleY(1.15) rotateZ(-9deg) rotateY(-14deg);
+  }
+  72% {
+    transform: perspective(800px) translateY(3px) scaleX(1.12) scaleY(0.9) rotateZ(-4deg) rotateY(0deg);
+  }
+  86% {
+    transform: perspective(800px) translateY(-16px) scaleX(0.95) scaleY(1.1) rotateZ(6deg) rotateY(10deg);
+  }
+}
+
+@keyframes pet-kf-flip {
+  0% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateZ(0deg) rotateX(0deg);
+  }
+  16% {
+    /* Deep anticipation crouch on pedestal */
+    transform: perspective(800px) translateY(10px) scaleX(1.25) scaleY(0.73) rotateZ(6deg) rotateX(16deg);
+  }
+  36% {
+    /* Launch upward into 360 somersault */
+    transform: perspective(800px) translateY(-62px) scaleX(0.86) scaleY(1.18) rotateZ(-145deg) rotateY(18deg);
+  }
+  54% {
+    /* Apex of backflip */
+    transform: perspective(800px) translateY(-76px) scaleX(1.08) scaleY(1.08) rotateZ(-235deg) rotateY(-16deg);
+  }
+  76% {
+    /* Stuck landing squash */
+    transform: perspective(800px) translateY(8px) scaleX(1.28) scaleY(0.74) rotateZ(-360deg) rotateX(12deg);
+  }
+  90% {
+    /* Victory spring hop */
+    transform: perspective(800px) translateY(-12px) scaleX(0.95) scaleY(1.07) rotateZ(-360deg) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateZ(-360deg) rotateX(0deg);
+  }
+}
+
+@keyframes pet-kf-clap {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateZ(0deg);
+  }
+  10%, 30%, 55%, 75% {
+    /* Clap impact squeeze & pop */
+    transform: perspective(800px) translateY(-16px) scaleX(1.16) scaleY(0.88) rotateZ(-4deg);
+  }
+  20%, 42%, 65%, 88% {
+    /* Clap release stretch */
+    transform: perspective(800px) translateY(4px) scaleX(0.92) scaleY(1.1) rotateZ(4deg);
+  }
+}
+
+@keyframes pet-kf-dance {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) translateX(0px) scaleX(1) scaleY(1) rotateZ(0deg) rotateY(0deg);
+  }
+  16% {
+    transform: perspective(800px) translateY(-18px) translateX(-12px) scaleX(0.94) scaleY(1.09) rotateZ(-13deg) rotateY(-18deg);
+  }
+  33% {
+    transform: perspective(800px) translateY(5px) translateX(-4px) scaleX(1.14) scaleY(0.88) rotateZ(-4deg) rotateY(-6deg);
+  }
+  50% {
+    transform: perspective(800px) translateY(-20px) translateX(12px) scaleX(0.94) scaleY(1.1) rotateZ(13deg) rotateY(18deg);
+  }
+  66% {
+    transform: perspective(800px) translateY(5px) translateX(4px) scaleX(1.14) scaleY(0.88) rotateZ(4deg) rotateY(6deg);
+  }
+  83% {
+    transform: perspective(800px) translateY(-22px) translateX(0px) scaleX(1.06) scaleY(1.08) rotateZ(-8deg) rotateY(12deg);
+  }
+}
+
+@keyframes pet-kf-spin {
+  0% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateY(0deg) rotateZ(0deg);
+  }
+  15% {
+    transform: perspective(800px) translateY(6px) scaleX(1.18) scaleY(0.82) rotateY(-30deg) rotateZ(-5deg);
+  }
+  50% {
+    transform: perspective(800px) translateY(-34px) scaleX(1.08) scaleY(1.12) rotateY(180deg) rotateZ(8deg);
+  }
+  85% {
+    transform: perspective(800px) translateY(5px) scaleX(1.16) scaleY(0.86) rotateY(360deg) rotateZ(-3deg);
+  }
+  100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@keyframes pet-kf-bounce {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scaleX(1) scaleY(1);
+  }
+  15% {
+    transform: perspective(800px) translateY(7px) scaleX(1.2) scaleY(0.82);
+  }
+  40% {
+    transform: perspective(800px) translateY(-38px) scaleX(0.9) scaleY(1.15);
+  }
+  65% {
+    transform: perspective(800px) translateY(5px) scaleX(1.18) scaleY(0.84);
+  }
+  82% {
+    transform: perspective(800px) translateY(-16px) scaleX(0.95) scaleY(1.06);
+  }
+}
+
+@keyframes pet-kf-zoom {
+  0%, 100% {
+    transform: perspective(800px) translateX(0px) translateY(0px) scale(1) rotateZ(0deg);
+  }
+  20% {
+    transform: perspective(800px) translateX(-28px) translateY(6px) scaleX(1.22) scaleY(0.8) rotateZ(-14deg);
+  }
+  50% {
+    transform: perspective(800px) translateX(34px) translateY(-32px) scale(1.22) rotateZ(18deg);
+  }
+  78% {
+    transform: perspective(800px) translateX(-10px) translateY(-8px) scale(1.06) rotateZ(-6deg);
+  }
+}
+
+@keyframes pet-kf-sparkle {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scale(1);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  }
+  30% {
+    transform: perspective(800px) translateY(-24px) scale(1.22) rotateZ(-6deg);
+    filter: drop-shadow(0 0 32px rgba(250, 204, 21, 0.95));
+  }
+  65% {
+    transform: perspective(800px) translateY(-18px) scale(1.25) rotateZ(6deg);
+    filter: drop-shadow(0 0 36px rgba(56, 189, 248, 0.9));
+  }
+}
+
+@keyframes pet-kf-hug {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) scale(1);
+  }
+  25% {
+    transform: perspective(800px) translateY(-8px) scaleX(1.22) scaleY(1.16) rotateZ(-6deg);
+  }
+  55% {
+    transform: perspective(800px) translateY(-10px) scaleX(1.24) scaleY(1.18) rotateZ(6deg);
+  }
+  80% {
+    transform: perspective(800px) translateY(-6px) scaleX(1.18) scaleY(1.14) rotateZ(-4deg);
+  }
+}
+
+@keyframes pet-kf-bow {
+  0%, 100% {
+    transform: perspective(800px) translateY(0px) rotateX(0deg) scaleX(1) scaleY(1);
+  }
+  25%, 60% {
+    transform: perspective(800px) translateY(12px) rotateX(34deg) scaleX(1.1) scaleY(0.84) rotateZ(-3deg);
+  }
+  42% {
+    transform: perspective(800px) translateY(14px) rotateX(38deg) scaleX(1.12) scaleY(0.82) rotateZ(3deg);
+  }
+  82% {
+    transform: perspective(800px) translateY(-10px) rotateX(-8deg) scaleX(0.96) scaleY(1.06);
+  }
+}
+
+@keyframes pet-shadow-pulse {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1) scaleY(1);
+    opacity: 0.55;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(0.52) scaleY(0.52);
+    opacity: 0.22;
+  }
+  76% {
+    transform: translateX(-50%) scaleX(1.28) scaleY(1.18);
+    opacity: 0.75;
+  }
+}
+
+@keyframes pet-note-float {
+  0% {
+    transform: translateY(8px) scale(0.7) rotate(-12deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-56px) scale(1.25) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+.pet-anim-idle {
+  transform-origin: 50% 88%;
+  animation: pet-kf-idle 3.2s ease-in-out infinite;
+}
+.pet-anim-sing {
+  transform-origin: 50% 88%;
+  animation: pet-kf-sing 1.6s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+.pet-anim-flip {
+  transform-origin: 50% 55%;
+  animation: pet-kf-flip 1.25s cubic-bezier(0.28, 1.35, 0.55, 1) 2;
+}
+.pet-anim-clap {
+  transform-origin: 50% 88%;
+  animation: pet-kf-clap 1.2s ease-in-out infinite;
+}
+.pet-anim-dance {
+  transform-origin: 50% 88%;
+  animation: pet-kf-dance 1.35s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+.pet-anim-spin {
+  transform-origin: 50% 60%;
+  animation: pet-kf-spin 1.15s cubic-bezier(0.34, 1.45, 0.64, 1) 2;
+}
+.pet-anim-bounce {
+  transform-origin: 50% 88%;
+  animation: pet-kf-bounce 1.1s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+.pet-anim-zoom {
+  transform-origin: 50% 75%;
+  animation: pet-kf-zoom 1.2s cubic-bezier(0.34, 1.45, 0.64, 1) 2;
+}
+.pet-anim-sparkle {
+  transform-origin: 50% 75%;
+  animation: pet-kf-sparkle 1.3s ease-in-out infinite;
+}
+.pet-anim-hug {
+  transform-origin: 50% 85%;
+  animation: pet-kf-hug 1.25s ease-in-out infinite;
+}
+.pet-anim-bow {
+  transform-origin: 50% 90%;
+  animation: pet-kf-bow 1.4s ease-in-out 2;
+}
+.pet-shadow-active {
+  animation: pet-shadow-pulse 1.25s ease-in-out infinite;
+}
+.pet-floating-note {
+  animation: pet-note-float 1.6s ease-out infinite;
+}

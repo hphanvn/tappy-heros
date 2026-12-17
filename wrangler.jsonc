@@ -1,0 +1,36 @@
+{
+  // Cloudflare Workers Builds runs deploy from the repo root:
+  //   build:  cd app && npm install && npm run build
+  //   deploy: npx wrangler versions upload
+  //   preview (non-master): npx wrangler preview  — requires `previews` (may be empty).
+  // So this root config must point at the Vite output under app/dist.
+  // Keep app/wrangler.jsonc in sync when the Worker name or asset policy changes.
+  "name": "tappy-heroes",
+  "main": "./app/workers/edge.js",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./app/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Run Worker before assets so /api/ota/manifest is not swallowed by SPA fallback.
+    "run_worker_first": ["/api/*"]
+  },
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HOUSEHOLD_COORDINATOR",
+        "class_name": "HouseholdCoordinatorDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["HouseholdCoordinatorDO"]
+    }
+  ],
+  "previews": {}
+}

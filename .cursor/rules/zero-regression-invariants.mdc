@@ -1,0 +1,30 @@
+---
+description: Zero-Regression & Invariant Protection Rules for Hero-Forge
+globs: *
+alwaysApply: true
+---
+
+# Zero-Regression & Anti-Erosion Invariants (Hero-Forge)
+
+All AI agents (Cursor Composer, Agent mode, inline chat) must strictly adhere to the project invariant rules defined in `AGENTS.md` and `.agents/harness/guardrails.md`.
+
+## Mandatory Protocol
+
+1. **Zero Test Erosion (G7 Hard Rule):**
+   - Never delete, comment out, or relax assertions in `test/`, `tests/`, `sim/tests/`, or `app/e2e/`.
+   - If an existing test fails, your implementation is broken. Fix the implementation to satisfy the contract.
+
+2. **Run Tier 0 Pre-Flight Before Declaring Done:**
+   - Execute: `node scripts/agent/check-invariants.mjs`
+   - Execution time: < 100ms.
+   - It will automatically identify any test assertion deletions, frozen core mutations, or silent stubs, and provide your exact minimal test command.
+
+3. **Tiered Verification (Do Not Over-Test):**
+   - **Tier 0:** `node scripts/agent/check-invariants.mjs`
+   - **Tier 1 (Unit):** Run unit tests only for modified packages (`pio test -e native` for `hub/`, `cd app && npm test` for `app/`).
+   - **Tier 2 (Targeted E2E):** Run only the mapped probe suites suggested by `check-invariants.mjs` via `scripts/agent/probe-suite.sh <suites>`.
+
+4. **Assert Outcomes, Not Wire ACKs (G6):**
+   - Never consider a feature complete on a mock ACK or silent stub. Verify the physical glass or state machine outcome.
+   - Multi-kid/cohort changes require `scripts/agent/probe-suite.sh dual-quest`.
+

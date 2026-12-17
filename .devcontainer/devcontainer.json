@@ -1,0 +1,41 @@
+// =============================================================================
+// Tappy Heroes — Dev Container configuration
+// =============================================================================
+{
+  "name": "Tappy Heroes ESP32-S3",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  // Explicit workspace mount with proper quoting to handle spaces in path
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/tappy-heroes,type=bind,consistency=cached",
+  "workspaceFolder": "/workspaces/tappy-heroes",
+
+  // ---- Extensions auto-installed inside the container ----------------------
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "platformio.platformio-ide",
+        "ms-vscode.cpptools-extension-pack",
+        "github.copilot",
+        "github.copilot-chat"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  // ---- Container runtime options -------------------------------------------
+  // --privileged grants full device access including USB-serial adapters.
+  "runArgs": [
+    "--privileged"
+  ],
+
+  // Run as the default "vscode" user supplied by the base image
+  "remoteUser": "vscode",
+
+  // Post-create: ensure PlatformIO project dependencies are fetched
+  "postCreateCommand": "pio pkg install || true"
+}

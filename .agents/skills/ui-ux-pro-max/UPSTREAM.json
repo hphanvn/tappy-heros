@@ -1,0 +1,20 @@
+{
+  "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "commit": "6ae86f61f520d6ca229d2f40e070410638c908c5",
+  "short": "6ae86f6",
+  "fetched_at_utc": "2026-11-11T01:13:47Z",
+  "paths_vendored": [
+    "src/ui-ux-pro-max/data",
+    "src/ui-ux-pro-max/scripts",
+    "src/ui-ux-pro-max/templates",
+    ".claude/skills/ui-ux-pro-max/references",
+    ".claude/skills/ui-ux-pro-max/SKILL.md \u2192 UPSTREAM_SKILL.md"
+  ],
+  "not_vendored": [
+    "cli/",
+    "projects/",
+    "preview/",
+    "stack/",
+    ".claude/skills/{brand,design,design-system,ui-styling,banner-design,slides}"
+  ]
+}

@@ -1,0 +1,23 @@
+Copyright (c) 2026 hphanvn. All rights reserved.
+
+All Rights Reserved — Source-Available for Evaluation Only
+
+This repository (including all source code, firmware, hardware designs,
+documentation, and original visual/audio assets) is made publicly visible
+solely for portfolio review and technical evaluation by prospective employers
+and collaborators.
+
+Unless you have prior written permission from the copyright holder, you may NOT:
+1. Copy, fork for redistribution, modify, or create derivative works from this
+   repository;
+2. Distribute, publish, sublicense, sell, or otherwise transfer any part of
+   this repository;
+3. Use any part of this repository in commercial, production, or competing
+   products or services.
+
+Third-party libraries and assets included or referenced in this repository
+remain subject to their own respective licenses (see `NOTICE.pixelfx.md` and
+`docs/licenses/INCOMPETECH.md`).
+
+THE SOFTWARE AND MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED.

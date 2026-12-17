@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Git pre-commit hook: Mechanical Invariant & Anti-Erosion Gate
+# Runs before any commit (by developer, Cursor, or Antigravity).
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+if command -v node >/dev/null 2>&1; then
+  node "$ROOT/scripts/agent/check-invariants.mjs" --staged
+  exit $?
+else
+  echo "[pre-commit warning] node not found in PATH; skipping invariant pre-flight."
+  exit 0
+fi
+
