@@ -12,7 +12,7 @@ improve prompts, skills, tools, and memory with evidence from system-e2e.
 
 **Always-on entry:** repo-root [`AGENTS.md`](../../AGENTS.md) (short; points here).
 
-**Domain skills:** `.agents/skills/{hub-sim-e2e,dual-quest,mqtt-household-sync,evo-pipeline,ui-ux-pro-max,pixelfx}/`
+**Domain skills:** `.agents/skills/{hub-sim-e2e,dual-quest,mqtt-household-sync,evo-pipeline,pixelfx}/` (global UI/workflow skills load from `hphanvn/gemini-agent-config` / Antigravity Cloud)
 
 **Cross-run memory:** [`docs/agent-experience/`](../../docs/agent-experience/)
 

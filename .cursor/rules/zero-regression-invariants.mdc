@@ -6,7 +6,7 @@ alwaysApply: true
 
 # Zero-Regression & Anti-Erosion Invariants (Hero-Forge)
 
-All AI agents (Cursor Composer, Agent mode, inline chat) must strictly adhere to the project invariant rules defined in `AGENTS.md` and `.agents/harness/guardrails.md`.
+All AI agents (Cursor Composer, Agent mode, inline chat) must strictly adhere to the project invariant rules defined in `AGENTS.md` and `.agents/harness/guardrails.md`, plus global engineering rules from `hphanvn/gemini-agent-config`.
 
 ## Mandatory Protocol
 

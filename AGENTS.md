@@ -1,7 +1,8 @@
 # Agent rules (Hero-Forge)
 
 **Harness:** [`.agents/harness/`](.agents/harness/) — system prompt, guardrails, tools  
-**Skills:** `hub-sim-e2e`, `dual-quest`, `mqtt-household-sync`, `evo-pipeline`, `ui-ux-pro-max`, `pixelfx`  
+**Skills:** `hub-sim-e2e`, `dual-quest`, `mqtt-household-sync`, `evo-pipeline`, `pixelfx`  
+**Global rules & skills:** Inherited from `hphanvn/gemini-agent-config` and Antigravity Cloud (`frontend-craft`, `ui-ux-pro-max`, `review-verify-loop`, etc.).  
 **Memory:** [`docs/agent-experience/`](docs/agent-experience/)  
 **Probe:** [`scripts/agent/probe-suite.sh`](scripts/agent/probe-suite.sh) · core: [`probe-core.sh`](scripts/agent/probe-core.sh) · map: [`suites-for-diff.sh`](scripts/agent/suites-for-diff.sh) · invariant: [`check-invariants.mjs`](scripts/agent/check-invariants.mjs)
 
